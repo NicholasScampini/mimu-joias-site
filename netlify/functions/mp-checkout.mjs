@@ -77,8 +77,8 @@ export default async (req) => {
     back_urls: { success: origin + '/?mp=ok', pending: origin + '/?mp=pendente', failure: origin + '/?mp=erro' },
     auto_return: 'approved',
     payment_methods: pix
-      // Pix: só Pix (e saldo Mercado Pago), sem cartão nem boleto
-      ? { excluded_payment_types: [{ id: 'credit_card' }, { id: 'debit_card' }, { id: 'prepaid_card' }, { id: 'ticket' }], installments: 1 }
+      // Pix: só Pix (e saldo Mercado Pago), sem cartão, boleto nem Mercado Parcelado
+      ? { excluded_payment_types: [{ id: 'credit_card' }, { id: 'debit_card' }, { id: 'prepaid_card' }, { id: 'ticket' }, { id: 'digital_currency' }], excluded_payment_methods: [{ id: 'consumer_credits' }], installments: 1 }
       // Cartão: sem Pix e sem boleto, até N parcelas
       : { excluded_payment_types: [{ id: 'bank_transfer' }, { id: 'ticket' }, { id: 'atm' }], installments: L.parcelasSemJuros || 1 },
     metadata: {
