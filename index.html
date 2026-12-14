@@ -1,0 +1,1120 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mimú Joias · Joias em prata 925</title>
+<meta name="description" content="Joias em prata 925 com entrega em Parnaíba e Luís Correia (PI). Brincos, colares, argolas e anéis na embalagem presente Mimú. Pix com desconto e cartão sem juros.">
+<link rel="icon" href="img/logo-mimu.png">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500;600&display=swap">
+<style>
+/* Layout: boutique de prata em tons de rosa. Monocromático do blush do logo até o rosa-amora,
+   prata como neutro, muito respiro, fotos em retrato 4:5, tipografia romana como a do logo. */
+:root{
+  --bg:#fffafb;        /* branco com viés rosa */
+  --surface:#ffffff;
+  --blush:#fbe4e9;     /* o rosa do fundo do logo */
+  --petal:#f3c6d1;     /* rosa médio para detalhes */
+  --rose:#c56f88;      /* rosa antigo */
+  --berry:#8a2d4c;     /* acento principal: botões, preços, links */
+  --berry-ink:#ffffff;
+  --ink:#2b1c23;       /* texto */
+  --muted:#7b6670;
+  --line:#efdbe1;
+  --silver:#bdb6bb;
+  --display:"Cormorant Garamond", "Cormorant", Garamond, "Times New Roman", serif;
+  --body:"Jost", "Futura", "Avenir Next", system-ui, sans-serif;
+  --gl:max(16px, env(safe-area-inset-left, 0px));
+  --gr:max(16px, env(safe-area-inset-right, 0px));
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
+  --bg:#191215; --surface:#22181d; --blush:#2e1f25; --petal:#5a3442; --rose:#d98ea3;
+  --berry:#eea9bc; --berry-ink:#2a0f19; --ink:#f6e9ee; --muted:#b39fa8; --line:#3a2830; --silver:#6d6368; color-scheme:dark } }
+:root[data-theme="dark"]{
+  --bg:#191215; --surface:#22181d; --blush:#2e1f25; --petal:#5a3442; --rose:#d98ea3;
+  --berry:#eea9bc; --berry-ink:#2a0f19; --ink:#f6e9ee; --muted:#b39fa8; --line:#3a2830; --silver:#6d6368; color-scheme:dark }
+
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-weight:400;font-size:15.5px;line-height:1.6;margin:0}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:30;background:var(--surface)}
+a{color:inherit}
+img{max-width:100%}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--berry);outline-offset:3px}
+.wrap{max-width:1240px;margin:0 auto;padding-left:var(--gl);padding-right:var(--gr)}
+h1,h2,h3{font-family:var(--display);font-weight:500;text-wrap:balance;margin:0;line-height:1.08;letter-spacing:.005em}
+h1 em,h2 em{font-style:italic;color:var(--rose)}
+.eyebrow{font-size:11.5px;letter-spacing:.28em;text-transform:uppercase;color:var(--rose);font-weight:500}
+.price{font-variant-numeric:tabular-nums;font-weight:500;letter-spacing:.02em}
+.muted{color:var(--muted)}
+.hint{font-size:13px;color:var(--muted)}
+.hint.err{color:var(--berry);font-weight:600}
+.rule{display:flex;align-items:center;gap:14px;justify-content:center}
+.rule::before,.rule::after{content:"";height:1px;width:48px;background:var(--silver)}
+
+/* ---------- topo ---------- */
+.announce{background:var(--berry);color:var(--berry-ink);font-size:12px;letter-spacing:.12em;text-transform:uppercase;text-align:center}
+.announce .wrap{padding-block:8px}
+header.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:color-mix(in srgb, var(--surface) 94%, transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.bar{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:16px;padding-block:10px}
+.logo{display:block;justify-self:center;line-height:0}
+.logo img{height:78px;width:auto;display:block}
+nav.cats{display:flex;gap:26px;overflow-x:auto;scrollbar-width:none}
+nav.cats a{text-decoration:none;font-size:12.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);white-space:nowrap;padding-block:6px;border-bottom:1px solid transparent}
+nav.cats a:hover,nav.cats a.on{color:var(--ink);border-color:var(--rose)}
+.tools{justify-self:end;display:flex;align-items:center;gap:6px}
+.icon-btn{display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;padding:9px 10px;border-radius:999px;color:var(--ink)}
+.icon-btn:hover{background:var(--blush)}
+.icon-btn svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.4}
+.count{background:var(--berry);color:var(--berry-ink);border-radius:999px;min-width:19px;height:19px;display:inline-grid;place-items:center;font-size:11px;padding:0 5px;letter-spacing:0}
+@media (max-width:820px){
+  .bar{grid-template-columns:1fr auto;padding-block:8px}
+  .logo{justify-self:start}
+  .logo img{height:46px}
+  nav.cats{grid-column:1 / -1;order:3;gap:20px}
+  .icon-btn .lbl{display:none}
+}
+
+main{min-height:60vh;padding-block:0 72px}
+section.block{margin-top:84px;display:grid;gap:28px}
+.sec-head{display:grid;gap:10px;justify-items:center;text-align:center}
+.sec-head h2{font-size:clamp(30px,3.6vw,44px)}
+.sec-head p{margin:0;color:var(--muted);max-width:52ch}
+
+/* ---------- botões ---------- */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;background:var(--berry);color:var(--berry-ink);border:1px solid var(--berry);border-radius:2px;padding:14px 30px;font-weight:500;font-size:12.5px;letter-spacing:.2em;text-transform:uppercase;cursor:pointer;text-decoration:none;transition:background .25s,color .25s}
+.btn:hover{background:transparent;color:var(--berry)}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--ink)}
+.btn.ghost:hover{background:var(--ink);color:var(--bg)}
+.btn.small{padding:10px 18px;font-size:11.5px}
+.link{font-size:12px;letter-spacing:.2em;text-transform:uppercase;text-decoration:none;border-bottom:1px solid var(--rose);padding-bottom:3px}
+
+/* ---------- hero ---------- */
+.hero-band{background:var(--blush)}
+.hero{display:grid;grid-template-columns:1fr 1.1fr;gap:clamp(24px,5vw,72px);align-items:center;padding-block:clamp(28px,5vw,64px)}
+.hero-copy{display:grid;gap:22px;justify-items:start}
+.hero h1{font-size:clamp(42px,6.2vw,78px);font-weight:400;line-height:1}
+.hero p{color:var(--muted);max-width:42ch;font-size:16.5px;margin:0}
+.hero .ph{aspect-ratio:1.09;border-radius:2px;overflow:hidden;box-shadow:0 30px 60px -30px rgba(138,45,76,.35)}
+.hero .ph img{width:100%;height:100%;object-fit:cover;display:block}
+.hero-actions{display:flex;gap:12px;flex-wrap:wrap}
+@media (max-width:820px){ .hero{grid-template-columns:1fr} .hero .ph{order:-1} }
+
+/* ---------- selos de confiança ---------- */
+.trust{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:1px solid var(--line)}
+.trust div{display:flex;gap:14px;align-items:center;padding:22px 18px}
+.trust div + div{border-left:1px solid var(--line)}
+.trust svg{width:30px;height:30px;flex:none;stroke:var(--rose);fill:none;stroke-width:1.2}
+.trust b{display:block;font-weight:500;font-size:14px}
+.trust span{font-size:12.5px;color:var(--muted);line-height:1.4;display:block}
+@media (max-width:900px){ .trust{grid-template-columns:1fr 1fr} .trust div:nth-child(3){border-left:0} .trust div:nth-child(n+3){border-top:1px solid var(--line)} }
+@media (max-width:480px){ .trust div{padding:16px 10px;gap:10px} .trust svg{width:24px;height:24px} }
+
+/* ---------- categorias ---------- */
+.cats-row{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.cat-c{display:grid;gap:14px;justify-items:center;text-decoration:none;text-align:center}
+.cat-c .ring{width:100%;max-width:220px;aspect-ratio:1;border-radius:50%;overflow:hidden;padding:6px;background:linear-gradient(140deg,var(--petal),var(--surface) 45%,var(--silver))}
+.cat-c img{width:100%;height:100%;object-fit:cover;border-radius:50%;display:block;transition:transform .6s}
+.cat-c:hover img{transform:scale(1.06)}
+.cat-c b{font-family:var(--display);font-size:24px;font-weight:500}
+.cat-c small{color:var(--muted);font-size:12.5px;margin-top:-10px}
+@media (max-width:640px){ .cats-row{grid-template-columns:repeat(2,1fr);gap:24px 14px} }
+
+/* ---------- vitrine ---------- */
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:36px 20px}
+.grid.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+.card{display:grid;gap:6px;text-decoration:none;min-width:0;text-align:center}
+.card .ph{position:relative;aspect-ratio:4/5;background:var(--blush);overflow:hidden;margin-bottom:8px}
+.card .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;transition:opacity .5s,transform .8s}
+.card .ph img.alt{opacity:0}
+.card:hover .ph img.alt{opacity:1}
+.card:hover .ph img{transform:scale(1.03)}
+.badge{position:absolute;top:12px;left:12px;background:var(--surface);color:var(--berry);font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;padding:5px 10px;z-index:1}
+.card .add{justify-self:center;margin-top:6px}
+.card h3{font-family:var(--display);font-weight:500;font-size:20px;line-height:1.2}
+.card .price{color:var(--berry);font-size:15.5px}
+.card .parc{color:var(--muted);font-size:12.5px}
+@media (max-width:980px){ .grid,.grid.three{grid-template-columns:repeat(3,minmax(0,1fr))} }
+@media (max-width:640px){ .grid,.grid.three{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 12px} .card h3{font-size:17px} .card .add{width:100%;padding:10px 8px} }
+
+/* ---------- experiência / embalagem ---------- */
+.story{display:grid;grid-template-columns:1.1fr 1fr;background:var(--blush);align-items:stretch}
+.story .ph img{width:100%;height:100%;object-fit:cover;display:block;min-height:320px}
+.story .txt{padding:clamp(28px,5vw,64px);display:grid;gap:18px;align-content:center}
+.story h2{font-size:clamp(32px,3.8vw,48px)}
+.story ul{list-style:none;padding:0;margin:0;display:grid;gap:12px}
+.story li{display:flex;gap:12px;align-items:baseline}
+.story li::before{content:"◆";color:var(--rose);font-size:9px;flex:none;transform:translateY(-2px)}
+@media (max-width:820px){ .story{grid-template-columns:1fr} }
+
+.care{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line)}
+.care div{background:var(--surface);padding:26px;display:grid;gap:6px}
+.care b{font-family:var(--display);font-size:22px;font-weight:500}
+.care span{color:var(--muted);font-size:14px}
+@media (max-width:760px){ .care{grid-template-columns:1fr} }
+
+.cta-band{background:var(--berry);color:var(--berry-ink);text-align:center}
+.cta-band .wrap{padding-block:56px;display:grid;gap:16px;justify-items:center}
+.cta-band h2{font-size:clamp(30px,3.8vw,46px);font-weight:400}
+.cta-band h2 em{color:inherit}
+.cta-band p{margin:0;opacity:.85;max-width:50ch}
+.cta-band .btn{background:var(--berry-ink);color:var(--berry);border-color:var(--berry-ink)}
+.cta-band .btn:hover{background:transparent;color:var(--berry-ink)}
+
+/* ---------- catálogo ---------- */
+.page-head{padding-block:42px 30px;display:grid;gap:10px;justify-items:center;text-align:center}
+.page-head h1{font-size:clamp(36px,5vw,58px);font-weight:400}
+.crumbs{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.crumbs a{text-decoration:none}
+.chips{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.chip{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:8px 16px;font-size:12.5px;letter-spacing:.12em;text-transform:uppercase;cursor:pointer}
+.chip.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.result-bar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;border-block:1px solid var(--line);padding-block:12px;margin-block:22px 30px}
+.result-bar label{display:flex;gap:10px;align-items:center;font-size:13px;color:var(--muted)}
+.result-bar input[type=range]{accent-color:var(--berry);width:140px}
+select.sel,select.inp,input.inp,textarea.inp{background:var(--surface);border:1px solid var(--line);border-radius:2px;padding:11px 12px;width:100%}
+.result-bar .sel{width:auto;padding:8px 10px}
+.empty{padding:56px 0;text-align:center;color:var(--muted);display:grid;gap:16px;justify-items:center}
+
+/* ---------- produto ---------- */
+.pdp{display:grid;grid-template-columns:1.15fr 1fr;gap:clamp(24px,5vw,72px);align-items:start;padding-top:28px}
+.gallery{display:grid;grid-template-columns:72px 1fr;gap:12px}
+.gallery .main{aspect-ratio:4/5;background:var(--blush);overflow:hidden}
+.gallery .main img{width:100%;height:100%;object-fit:cover;display:block}
+.thumbs{display:grid;gap:10px;align-content:start}
+.thumbs button{padding:0;border:1px solid var(--line);background:var(--blush);aspect-ratio:4/5;cursor:pointer;overflow:hidden}
+.thumbs button.on{border-color:var(--berry)}
+.thumbs img{width:100%;height:100%;object-fit:cover;display:block}
+.gallery.single{grid-template-columns:1fr}
+.gallery.single .thumbs{display:none}
+.pdp-info{display:grid;gap:18px;min-width:0;position:sticky;top:120px}
+.pdp-info h1{font-size:clamp(34px,4vw,48px);font-weight:400}
+.pdp-info .price{font-size:26px;color:var(--berry)}
+s.de{color:var(--muted);font-size:.85em;margin-right:4px}
+.pdp-info s.de{font-size:17px}
+.pix{display:inline-block;background:var(--blush);color:var(--berry);font-size:12.5px;padding:4px 10px;margin-top:6px}
+.pdp-info .desc{color:var(--muted);max-width:52ch;margin:0}
+.specs{list-style:none;padding:0;margin:0;border-top:1px solid var(--line)}
+.specs li{padding:11px 0;border-bottom:1px solid var(--line);font-size:14px;display:flex;justify-content:space-between;gap:10px}
+.specs li span:first-child{color:var(--muted)}
+.buy-row{display:flex;gap:10px;flex-wrap:wrap;align-items:stretch}
+.buy-row .btn{flex:1;min-width:200px}
+.qty{display:inline-flex;align-items:center;border:1px solid var(--line);background:var(--surface)}
+.qty button{border:0;background:none;width:40px;height:46px;cursor:pointer;font-size:18px}
+.qty span{min-width:26px;text-align:center;font-variant-numeric:tabular-nums}
+.aros{display:flex;flex-wrap:wrap;gap:6px}
+.aros button{border:1px solid var(--line);background:var(--surface);min-width:42px;height:40px;cursor:pointer;font-variant-numeric:tabular-nums}
+.aros button.on{border-color:var(--berry);background:var(--berry);color:var(--berry-ink)}
+.assure{display:grid;gap:8px;font-size:13.5px;color:var(--muted);background:var(--blush);padding:16px}
+.assure div{display:flex;gap:10px;align-items:center}
+.assure svg{width:18px;height:18px;stroke:var(--rose);fill:none;stroke-width:1.4;flex:none}
+@media (max-width:820px){ .pdp{grid-template-columns:1fr} .pdp-info{position:static} .gallery{grid-template-columns:1fr} .thumbs{grid-auto-flow:column;grid-auto-columns:64px;order:2} }
+
+/* ---------- sacola / checkout ---------- */
+.cart{display:grid;grid-template-columns:1fr 360px;gap:36px;align-items:start}
+.lines{display:grid;border-top:1px solid var(--line)}
+.line{display:grid;grid-template-columns:96px 1fr auto;gap:16px;padding:16px 0;border-bottom:1px solid var(--line);align-items:center}
+.line img{width:96px;aspect-ratio:4/5;object-fit:cover;display:block;background:var(--blush)}
+.line .nm{display:grid;gap:4px;min-width:0}
+.line .nm a{text-decoration:none;font-family:var(--display);font-size:20px}
+.line .rm{background:none;border:0;color:var(--muted);text-decoration:underline;cursor:pointer;font-size:12.5px;padding:0;justify-self:start}
+.line .right{display:grid;gap:8px;justify-items:end}
+.summary{background:var(--surface);border:1px solid var(--line);padding:24px;display:grid;gap:12px;position:sticky;top:120px}
+.summary .row{display:flex;justify-content:space-between;font-size:14px}
+.summary .row.total{font-size:19px;font-weight:500;border-top:1px solid var(--line);padding-top:12px}
+.summary .row.total .price{color:var(--berry)}
+.meter{height:4px;background:var(--line);overflow:hidden}
+.meter i{display:block;height:100%;background:var(--rose)}
+@media (max-width:860px){ .cart{grid-template-columns:1fr} .summary{position:static} .line{grid-template-columns:76px 1fr} .line img{width:76px} .line .right{grid-column:2;justify-items:start;grid-auto-flow:column;align-items:center;justify-content:space-between} }
+
+.co{display:grid;grid-template-columns:1fr 380px;gap:36px;align-items:start}
+.co form{display:grid;gap:22px}
+.co fieldset{border:1px solid var(--line);background:var(--surface);padding:20px;margin:0;display:grid;gap:12px;min-width:0}
+.co legend{font-family:var(--display);font-size:22px;padding:0 8px}
+.f2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.f-rn{display:grid;grid-template-columns:1fr 100px;gap:12px}
+label.fl{display:grid;gap:5px;font-size:12.5px;letter-spacing:.06em;font-weight:500;min-width:0}
+.radio{display:flex;gap:12px;align-items:flex-start;border:1px solid var(--line);padding:13px;cursor:pointer}
+.radio:has(input:checked){border-color:var(--rose);background:var(--blush)}
+.radio input{accent-color:var(--berry);margin-top:4px}
+.radio span{display:grid;font-size:14px}
+.radio small{color:var(--muted)}
+.mini{display:flex;gap:12px;align-items:center;font-size:14px}
+.mini img{width:48px;aspect-ratio:4/5;object-fit:cover;background:var(--blush)}
+.mini span{flex:1;min-width:0}
+@media (max-width:860px){ .co{grid-template-columns:1fr} .f2{grid-template-columns:1fr} }
+
+.done{max-width:640px;margin:0 auto;display:grid;gap:18px;text-align:center;justify-items:center;padding-top:40px}
+.done pre{text-align:left;background:var(--surface);border:1px solid var(--line);padding:16px;white-space:pre-wrap;font-size:13px;width:100%;max-height:320px;overflow:auto;font-family:ui-monospace,Menlo,Consolas,monospace}
+
+/* ---------- rodapé ---------- */
+footer{background:var(--blush);padding-block:48px 28px;font-size:13.5px;color:var(--muted)}
+footer .cols{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr 1fr;gap:28px}
+footer h4{font-size:11.5px;letter-spacing:.24em;text-transform:uppercase;color:var(--ink);font-weight:500;margin:0 0 12px}
+footer ul{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+footer a{text-decoration:none}
+footer a:hover{color:var(--berry)}
+footer .flogo{height:84px;width:auto}
+.pay{display:flex;gap:6px;flex-wrap:wrap}
+.pay span{border:1px solid var(--silver);padding:3px 8px;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink);background:var(--surface)}
+footer .legal{margin-top:36px;padding-top:18px;border-top:1px solid var(--petal);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:12px}
+@media (max-width:820px){ footer .cols{grid-template-columns:1fr 1fr} footer .cols > div:first-child{grid-column:1 / -1} }
+
+.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%) translateY(20px);background:var(--ink);color:var(--bg);padding:12px 20px;font-size:14px;opacity:0;pointer-events:none;transition:.25s;z-index:40;max-width:calc(100% - 32px)}
+.toast.show{opacity:1;transform:translateX(-50%);pointer-events:auto}
+.toast a{color:inherit;font-weight:600;margin-left:12px;text-underline-offset:3px;white-space:nowrap}
+details.more{border:1px dashed var(--line);padding:12px 14px}
+details.more summary{cursor:pointer;font-size:13.5px;color:var(--muted)}
+details.more[open] summary{margin-bottom:12px}
+details.more .grid2{display:grid;gap:12px}
+.welcome{background:var(--blush);padding:12px 14px;font-size:14px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center}
+.welcome button{background:none;border:0;text-decoration:underline;cursor:pointer;color:var(--muted);font-size:13px;padding:0}
+.steps{display:flex;gap:8px;justify-content:center;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+/* ---------- páginas institucionais ---------- */
+.lead{margin:0;max-width:62ch;color:var(--muted);font-size:16px}
+.doc{max-width:780px;margin:0 auto;display:grid;gap:30px}
+.doc section{display:grid;gap:10px;border-top:1px solid var(--line);padding-top:24px}
+.doc h2{font-size:clamp(24px,2.6vw,30px)}
+.doc p{margin:0}
+.doc ul{margin:0;padding-left:20px;display:grid;gap:8px}
+.doc li::marker{color:var(--rose)}
+.doc a,.faq a,.hint a,.nf a:not(.btn){color:var(--berry);text-underline-offset:3px}
+.doc-nav{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:56px;padding-top:28px;border-top:1px solid var(--line)}
+.doc-nav .chip{text-decoration:none;font-size:11.5px}
+.doc-nav .chip:hover{border-color:var(--rose);color:var(--berry)}
+.tb{width:100%;border-collapse:collapse;font-size:14px}
+.tb th,.tb td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+.tb th{font-weight:500;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.tb td:first-child{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px;white-space:nowrap}
+@media (max-width:560px){ .tb td:last-child,.tb th:last-child{display:none} }
+form.ck{display:flex;flex-wrap:wrap;gap:12px 22px;align-items:center;background:var(--blush);padding:16px}
+form.ck label{display:flex;gap:8px;align-items:center;font-size:14px}
+form.ck input{accent-color:var(--berry);width:17px;height:17px}
+.faq{max-width:780px;margin:0 auto;border-top:1px solid var(--line)}
+.faq details{border-bottom:1px solid var(--line)}
+.faq summary{cursor:pointer;list-style:none;padding:18px 34px 18px 0;font-family:var(--display);font-size:21px;position:relative}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";position:absolute;right:6px;top:14px;font-family:var(--body);font-size:22px;color:var(--rose);transition:transform .2s}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq details p{margin:0 0 18px;color:var(--muted);max-width:66ch}
+.contact{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1px;background:var(--line);border:1px solid var(--line)}
+.ct{background:var(--surface);padding:24px;display:grid;gap:8px;align-content:start;justify-items:start}
+.ct b{font-family:var(--display);font-size:24px;font-weight:500}
+.ct span{color:var(--muted);font-size:14px}
+.ct a:not(.btn){color:var(--berry)}
+.ct .btn{margin-top:6px}
+form.msg{max-width:720px;margin:48px auto 0;display:grid;gap:14px;background:var(--surface);border:1px solid var(--line);padding:clamp(18px,3vw,30px)}
+form.msg h2{font-size:30px}
+textarea.inp{resize:vertical;min-height:110px}
+.deps{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:20px}
+.dep{margin:0;background:var(--surface);border:1px solid var(--line);padding:24px;display:grid;gap:14px;align-content:start}
+.dep img{width:100%;aspect-ratio:4/5;object-fit:cover;background:var(--blush)}
+.dep blockquote{margin:0;font-family:var(--display);font-size:21px;line-height:1.35;font-style:italic}
+.dep figcaption{font-size:13.5px;color:var(--muted);display:grid;gap:2px}
+.dep figcaption b{color:var(--ink);font-weight:500}
+.cta-in{background:var(--blush);text-align:center;display:grid;gap:14px;justify-items:center;padding:clamp(28px,5vw,48px);margin-top:40px}
+.cta-in h2{font-size:clamp(28px,3.4vw,40px)}
+.nf{text-align:center;display:grid;gap:18px;justify-items:center;padding-block:90px 40px}
+.nf h1{font-size:clamp(40px,6vw,72px);font-weight:400}
+.nf p{margin:0;max-width:46ch}
+.linkbtn{background:none;border:0;padding:0;color:var(--berry);text-decoration:underline;text-underline-offset:3px;cursor:pointer;font-size:inherit}
+footer .social{display:flex;gap:14px;flex-wrap:wrap}
+footer .legal-links{display:flex;gap:16px;flex-wrap:wrap}
+@media (max-width:980px){ footer .cols{grid-template-columns:1fr 1fr 1fr} footer .cols > div:first-child{grid-column:1 / -1} }
+@media (max-width:560px){ footer .cols{grid-template-columns:1fr 1fr} }
+.cookie-bar{position:fixed;left:50%;bottom:calc(16px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);width:min(760px,calc(100% - 24px));background:var(--surface);border:1px solid var(--petal);box-shadow:0 20px 50px -20px rgba(138,45,76,.35);padding:16px 18px;display:flex;gap:14px 20px;align-items:center;flex-wrap:wrap;z-index:35;font-size:13.5px}
+.cookie-bar p{margin:0;flex:1 1 320px;color:var(--muted)}
+.cookie-bar a{color:var(--berry)}
+.cookie-bar div{display:flex;gap:8px;flex-wrap:wrap}
+@media (max-width:560px){ .cookie-bar div{width:100%} .cookie-bar .btn{flex:1;padding-inline:10px} }
+.icon-btn[hidden]{display:none}
+@media (prefers-reduced-motion:reduce){ *{transition:none!important} }
+</style>
+</head>
+<body>
+
+<div class="announce"><div class="wrap" id="notice"></div></div>
+<header class="top">
+  <div class="wrap bar">
+    <nav class="cats" id="nav" aria-label="Categorias"></nav>
+    <a class="logo" href="#inicio" aria-label="Mimú Joias, página inicial"><img src="img/logo-mimu.png" alt="Mimú Joias · Prata 925"></a>
+    <div class="tools">
+      <a class="icon-btn" id="ig-top" href="#" target="_blank" rel="noopener" hidden aria-label="Instagram"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".6"/></svg></a>
+      <a class="icon-btn" href="#carrinho" aria-label="Abrir sacola"><svg viewBox="0 0 24 24"><path d="M5 8h14l-1.2 12H6.2z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/></svg><span class="lbl">Sacola</span><span class="count" id="cart-count">0</span></a>
+    </div>
+  </div>
+</header>
+
+<main id="app"></main>
+
+<footer>
+  <div class="wrap">
+    <div class="cols">
+      <div style="display:grid;gap:12px;align-content:start">
+        <img class="flogo" src="img/logo-mimu.png" alt="Mimú Joias">
+        <span>Joias em prata 925 escolhidas uma a uma, entregues na embalagem Mimú.</span>
+        <div class="social"><span id="foot-wa">WhatsApp</span><span id="foot-ig" hidden></span></div>
+      </div>
+      <div><h4>Loja</h4><ul id="foot-cats"></ul></div>
+      <div><h4>A Mimú</h4><ul>
+        <li><a href="#quem-somos">Quem somos</a></li>
+        <li><a href="#depoimentos">Depoimentos</a></li>
+        <li><a href="#faq">Perguntas frequentes</a></li>
+        <li><a href="#contato">Contato</a></li>
+      </ul></div>
+      <div><h4>Ajuda</h4><ul>
+        <li><a href="#trocas">Trocas e devoluções</a></li>
+        <li><a href="#entrega">Frete e entrega</a></li>
+        <li><a href="#pagamento">Formas de pagamento</a></li>
+        <li id="foot-cities"></li>
+      </ul></div>
+      <div><h4>Pagamento</h4><div class="pay"><span>Pix</span><span>Visa</span><span>Master</span><span>Elo</span></div>
+        <p style="margin:12px 0 0" id="foot-parc"></p></div>
+    </div>
+    <div class="legal"><span>© 2026 Mimú Joias · Prata 925<span id="foot-doc"></span></span>
+      <span class="legal-links"><a href="#privacidade">Privacidade</a><a href="#cookies">Cookies</a><a href="#termos">Termos de uso</a></span></div>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="produtos.js"></script>
+<script src="conteudo.js"></script>
+<script>
+(function(){
+const L = window.LOJA, CATS = window.CATEGORIAS, P = window.PRODUTOS;
+const $ = s => document.querySelector(s);
+const app = $('#app');
+const brl = v => v.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
+const fotos = p => (p.fotos && p.fotos.length ? p.fotos : [p.id + '.jpg']).map(f => 'img/' + f);
+const img = p => fotos(p)[0];
+const byId = id => P.find(p => p.id === id);
+const catName = id => (CATS.find(c => c.id === id) || {}).nome || '';
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const PIX = (L.descontoPix || 0) / 100;
+const pixPrice = v => v * (1 - PIX);
+// promoção (ex.: Black Friday): quando ligada, o preço promocional vira o preço do site
+const agora = new Date();
+const promoOn = !!(L.promoAtiva || (L.promoInicio && L.promoFim && agora >= new Date(L.promoInicio + 'T00:00:00-03:00') && agora <= new Date(L.promoFim + 'T23:59:59-03:00')));
+if (promoOn) P.forEach(p => {
+  const pr = p.promo || (L.promoDesconto ? Math.round(p.preco * (1 - L.promoDesconto / 100) * 10) / 10 : 0);
+  if (pr && pr < p.preco) { p.precoDe = p.preco; p.preco = pr; }
+});
+const dataBR = d => d ? d.split('-').reverse().slice(0, 2).join('/') : '';
+const priceTag = p => p.precoDe ? `<s class="de">${brl(p.precoDe)}</s> <span class="price">${brl(p.preco)}</span>` : `<span class="price">${brl(p.preco)}</span>`;
+const waNum = () => L.whatsapp && !/^5500/.test(L.whatsapp) ? L.whatsapp : '';
+const ico = {
+  gem:'<svg viewBox="0 0 32 32"><path d="M6 12l5-6h10l5 6-10 14z"/><path d="M6 12h20M11 6l5 20 5-20M11 6l-1 6M21 6l1 6"/></svg>',
+  card:'<svg viewBox="0 0 32 32"><rect x="4" y="8" width="24" height="16" rx="2"/><path d="M4 13h24M8 19h6"/></svg>',
+  moto:'<svg viewBox="0 0 32 32"><circle cx="8" cy="22" r="4"/><circle cx="24" cy="22" r="4"/><path d="M8 22l5-8h6l5 8M13 14l-2-4H8M19 14l2-5h3"/></svg>',
+  gift:'<svg viewBox="0 0 32 32"><rect x="5" y="12" width="22" height="15"/><path d="M3 12h26v-4H3zM16 8v19M16 8c-2-4-7-5-7-1s7 1 7 1c2-4 7-5 7-1s-7 1-7 1"/></svg>',
+  shield:'<svg viewBox="0 0 24 24"><path d="M12 3l7 3v6c0 4-3 7-7 9-4-2-7-5-7-9V6z"/><path d="M9 12l2 2 4-4"/></svg>',
+  swap:'<svg viewBox="0 0 24 24"><path d="M4 8h13l-3-3M20 16H7l3 3"/></svg>',
+  chat:'<svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></svg>'
+};
+
+// ---------- pagamento online: só liga se a função do Mercado Pago estiver publicada e com o token ----------
+let mpOk = false;
+const MP = () => !!(L.mercadoPago && mpOk);
+if (L.mercadoPago) fetch('/.netlify/functions/mp-checkout', {cache: 'no-store'})
+  .then(r => r.ok ? r.json() : {}).then(j => { mpOk = !!j.pronto; if (mpOk && ['checkout', 'pagamento'].includes(location.hash.slice(1))) route(); })
+  .catch(() => {});
+
+// ---------- sacola (salva no navegador) ----------
+let cart = [];
+try { cart = JSON.parse(localStorage.getItem('sacola') || '[]').filter(l => byId(l.id)); } catch(e) { cart = []; }
+const save = () => { try { localStorage.setItem('sacola', JSON.stringify(cart)); } catch(e) {} updateCount(); };
+const key = l => l.id + '|' + (l.aro || '');
+function add(id, qty, aro){
+  const k = id + '|' + (aro || '');
+  const ex = cart.find(l => key(l) === k);
+  if (ex) ex.qty += qty; else cart.push({id, qty, aro: aro || ''});
+  save();
+}
+const subtotal = () => cart.reduce((s,l) => s + byId(l.id).preco * l.qty, 0);
+const count = () => cart.reduce((s,l) => s + l.qty, 0);
+const frete = sub => sub === 0 || (L.freteGratisAcima > 0 && sub >= L.freteGratisAcima) ? 0 : L.freteFixo;
+const cidades = () => L.cidadesEntrega.map(c => c.replace('-PI','')).join(' e ');
+function updateCount(){ $('#cart-count').textContent = count(); }
+function toast(msg, cta){ const t = $('#toast'); t.textContent = msg; if (cta) t.insertAdjacentHTML('beforeend', ' <a href="#checkout">Finalizar compra</a>'); t.classList.add('show'); clearTimeout(toast.t); toast.t = setTimeout(() => t.classList.remove('show'), cta ? 4000 : 2200); }
+
+// ---------- componentes ----------
+function card(p){
+  const f = fotos(p);
+  return `<div class="card">
+    <a href="#p-${p.id}" class="ph" aria-label="${esc(p.nome)}">
+      <img src="${f[0]}" alt="${esc(p.nome)}" loading="lazy">${f[1] ? `<img class="alt" src="${f[1]}" alt="" loading="lazy">` : ''}
+      ${p.precoDe ? `<span class="badge">${esc(L.promoNome || 'Promoção')} −${Math.round((1 - p.preco / p.precoDe) * 100)}%</span>` : p.novo ? '<span class="badge">Novidade</span>' : ''}
+    </a>
+    <a href="#p-${p.id}" style="text-decoration:none;display:grid;gap:4px">
+      <h3>${esc(p.nome)}</h3>
+      <span>${priceTag(p)}</span>
+      <span class="parc">${L.parcelasSemJuros}x de ${brl(p.preco / L.parcelasSemJuros)} sem juros</span>
+    </a>
+    ${p.aro ? `<a class="btn small ghost add" href="#p-${p.id}">Escolher aro</a>` : `<button class="btn small add" type="button" data-add="${p.id}">Comprar</button>`}
+  </div>`;
+}
+app.addEventListener('click', e => {
+  const b = e.target.closest('[data-add]'); if (!b) return;
+  e.preventDefault(); const p = byId(b.dataset.add); add(p.id, 1, ''); toast(`${p.nome} na sacola.`, true);
+});
+const sortByPhoto = list => [...list].sort((a,b) => (b.fotos ? 1 : 0) - (a.fotos ? 1 : 0));
+
+// ---------- páginas ----------
+function home(){
+  const pool = CATS.map(c => P.filter(p => p.destaque && p.cat === c.id));
+  const dest = []; for (let i = 0; dest.length < 8 && i < 8; i++) pool.forEach(l => { if (l[i] && dest.length < 8) dest.push(l[i]); });
+  const tileImg = {colares:'conjunto-flor-pink', brincos:'brinco-borboleta-cristal', argolas:'argola-cravejada', aneis:'aneis'};
+  app.innerHTML = `
+  <div class="hero-band"><div class="wrap hero">
+    <div class="hero-copy">
+      <span class="eyebrow">Prata 925 · Coleção Mimú</span>
+      <h1>Joias que já chegam <em>como presente</em></h1>
+      <p>Brincos, colares, argolas e anéis em prata 925 com zircônias e pérolas. Cada peça vai na caixinha Mimú, pronta para presentear, ou para você mesma.</p>
+      <div class="hero-actions"><a class="btn" href="#catalogo">Ver a coleção</a><a class="btn ghost" href="#brincos">Brincos</a></div>
+    </div>
+    <div class="ph"><img src="img/capa.jpg" alt="Caixas e sacola rosa da Mimú Joias com brincos de prata: laço, pérola, borboletas e círculos cravejados"></div>
+  </div></div>
+
+  <div class="wrap"><div class="trust">
+    <div>${ico.gem}<p style="margin:0"><b>Prata 925 legítima</b><span>92,5% de prata pura</span></p></div>
+    <div>${ico.card}<p style="margin:0"><b>${L.parcelasSemJuros}x sem juros</b><span>ou ${L.descontoPix}% off no Pix</span></p></div>
+    <div>${ico.moto}<p style="margin:0"><b>Entrega ${brl(L.freteFixo)}</b><span>${cidades()}</span></p></div>
+    <div>${ico.gift}<p style="margin:0"><b>Embalagem presente</b><span>Caixa, sacola e flanela</span></p></div>
+  </div></div>
+
+  <section class="block wrap">
+    <div class="sec-head"><span class="eyebrow">Categorias</span><h2>Encontre a sua</h2></div>
+    <div class="cats-row">${CATS.map(c => { const p = byId(tileImg[c.id]); return `<a class="cat-c" href="#${c.id}"><span class="ring"><img src="${img(p)}" alt="" loading="lazy"></span><b>${c.nome}</b><small>${c.desc}</small></a>`; }).join('')}</div>
+  </section>
+
+  <section class="block wrap">
+    <div class="sec-head"><span class="eyebrow">As queridinhas</span><h2>Mais desejadas</h2></div>
+    <div class="grid">${dest.map(card).join('')}</div>
+    <div style="text-align:center"><a class="btn ghost" href="#catalogo">Ver todas as joias</a></div>
+  </section>
+
+  <section class="block wrap">
+    <div class="story">
+      <div class="ph"><img src="img/embalagem-detalhe.jpg" alt="Caixa aberta e flanela Mimú" loading="lazy"></div>
+      <div class="txt">
+        <span class="eyebrow">A experiência Mimú</span>
+        <h2>Abrir a caixinha também <em>faz parte</em></h2>
+        <p class="muted" style="margin:0">Toda joia sai da Mimú embalada com cuidado, pronta para virar presente sem você precisar de mais nada.</p>
+        <ul><li>Caixa rígida rosa com logo prateado</li><li>Sacola Mimú e flanela de limpeza para a prata</li><li>Atendimento direto com a gente pelo WhatsApp</li></ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="block wrap">
+    <div class="sec-head"><span class="eyebrow">Cuidados</span><h2>Para a sua prata brilhar por anos</h2></div>
+    <div class="care">
+      <div><b>Por último</b><span>Coloque a joia depois de perfume, creme e maquiagem.</span></div>
+      <div><b>Longe da água</b><span>Tire para tomar banho, ir à praia ou à piscina.</span></div>
+      <div><b>Guarde separada</b><span>Na caixinha ou saquinho, e limpe com a flanela Mimú.</span></div>
+    </div>
+  </section>
+
+  ${C.depoimentos.length ? `<section class="block wrap"><div class="sec-head"><span class="eyebrow">Quem usa, ama</span><h2>O que dizem as clientes</h2></div>
+    <div class="deps">${C.depoimentos.slice(0, 3).map(depCard).join('')}</div>
+    <div style="text-align:center"><a class="btn ghost" href="#depoimentos">Ver todos os depoimentos</a></div></section>` : ''}
+
+  <section class="block cta-band"><div class="wrap">
+    <span class="eyebrow" style="color:inherit;opacity:.8">Atendimento</span>
+    <h2>Ficou em dúvida? <em>Fale com a gente</em></h2>
+    <p>Ajudamos a escolher o presente, o tamanho do anel e combinamos a entrega em ${cidades()}.</p>
+    ${L.instagram ? `<a class="btn" href="https://instagram.com/${esc(L.instagram)}" target="_blank" rel="noopener">Seguir @${esc(L.instagram)}</a>` : `<a class="btn" href="#catalogo">Escolher minha joia</a>`}
+  </div></section>`;
+}
+
+const F = { cat: '', max: 0, sort: 'rel' };
+function catalog(cat){
+  if (cat !== undefined) F.cat = cat;
+  const maxPrice = Math.ceil(Math.max(...P.map(p => p.preco)) / 10) * 10;
+  if (!F.max) F.max = maxPrice;
+  let list = P.filter(p => (!F.cat || p.cat === F.cat) && p.preco <= F.max);
+  if (F.sort === 'rel') list = sortByPhoto(list);
+  if (F.sort === 'menor') list = [...list].sort((a,b) => a.preco - b.preco);
+  if (F.sort === 'maior') list = [...list].sort((a,b) => b.preco - a.preco);
+  if (F.sort === 'novo') list = [...list].sort((a,b) => (b.novo ? 1 : 0) - (a.novo ? 1 : 0));
+  const c = CATS.find(x => x.id === F.cat);
+  app.innerHTML = `
+  <div class="wrap">
+    <div class="page-head">
+      <div class="crumbs"><a href="#inicio">Início</a> · ${c ? c.nome : 'Coleção'}</div>
+      <h1>${c ? c.nome : 'Todas as joias'}</h1>
+      <div class="chips" role="group" aria-label="Filtrar por categoria">
+        <button class="chip ${!F.cat ? 'on' : ''}" data-cat="" type="button">Todas</button>
+        ${CATS.map(x => `<button class="chip ${F.cat === x.id ? 'on' : ''}" data-cat="${x.id}" type="button">${x.nome}</button>`).join('')}
+      </div>
+    </div>
+    <div class="result-bar">
+      <span class="hint">${list.length} ${list.length === 1 ? 'joia' : 'joias'}</span>
+      <label for="f-max">Até <b class="price" id="f-max-v">${brl(F.max)}</b><input type="range" id="f-max" min="40" max="${maxPrice}" step="10" value="${F.max}"></label>
+      <select class="sel" id="f-sort" aria-label="Ordenar">
+        <option value="rel">Destaques</option><option value="novo">Novidades</option><option value="menor">Menor preço</option><option value="maior">Maior preço</option>
+      </select>
+    </div>
+    ${list.length ? `<div class="grid">${list.map(card).join('')}</div>` : `<div class="empty"><p>Nenhuma joia com esse filtro de preço.</p><button class="btn ghost" id="f-clear" type="button">Limpar filtros</button></div>`}
+  </div>`;
+  $('#f-sort').value = F.sort;
+  const rerender = () => { if (location.hash !== '#catalogo') history.replaceState(null,'','#catalogo'); catalog(); markNav(); };
+  app.querySelectorAll('[data-cat]').forEach(b => b.onclick = () => { F.cat = b.dataset.cat; rerender(); });
+  $('#f-max').oninput = e => { F.max = +e.target.value; $('#f-max-v').textContent = brl(F.max); };
+  $('#f-max').onchange = rerender;
+  $('#f-sort').onchange = e => { F.sort = e.target.value; rerender(); };
+  const cl = $('#f-clear'); if (cl) cl.onclick = () => { F.cat = ''; F.max = maxPrice; F.sort = 'rel'; rerender(); };
+}
+
+function product(id){
+  const p = byId(id);
+  if (!p) { app.innerHTML = `<div class="wrap empty"><h2>Joia não encontrada</h2><a class="btn" href="#catalogo">Voltar à coleção</a></div>`; return; }
+  let qty = 1, aro = '';
+  const f = fotos(p);
+  const rel = sortByPhoto(P.filter(x => x.cat === p.cat && x.id !== p.id)).slice(0, 4);
+  app.innerHTML = `
+  <div class="wrap">
+  <div class="crumbs" style="padding-top:26px"><a href="#inicio">Início</a> · <a href="#${p.cat}">${catName(p.cat)}</a> · ${esc(p.nome)}</div>
+  <div class="pdp">
+    <div class="gallery ${f.length < 2 ? 'single' : ''}">
+      <div class="thumbs">${f.map((s,i) => `<button type="button" class="${i ? '' : 'on'}" data-i="${i}" aria-label="Foto ${i+1}"><img src="${s}" alt=""></button>`).join('')}</div>
+      <div class="main"><img id="main-img" src="${f[0]}" alt="${esc(p.nome)}"></div>
+    </div>
+    <div class="pdp-info">
+      <span class="eyebrow">${catName(p.cat)} · Prata 925</span>
+      <h1>${esc(p.nome)}</h1>
+      <div><div>${priceTag(p)}</div><div class="hint">${L.parcelasSemJuros}x de ${brl(p.preco / L.parcelasSemJuros)} sem juros</div><span class="pix">${brl(pixPrice(p.preco))} no Pix</span></div>
+      <p class="desc">${esc(p.desc)}</p>
+      ${p.aro ? `<div style="display:grid;gap:8px"><span class="eyebrow">Escolha o aro</span><div class="aros" id="aros">${[12,13,14,15,16,17,18,19,20,21,22].map(n => `<button type="button" data-aro="${n}">${n}</button>`).join('')}</div><span class="hint" id="aro-hint">Não sabe seu aro? Fale com a gente que ajudamos a medir.</span></div>` : ''}
+      <div class="buy-row">
+        <div class="qty"><button type="button" id="q-menos" aria-label="Diminuir">−</button><span id="q">1</span><button type="button" id="q-mais" aria-label="Aumentar">+</button></div>
+        <button class="btn" id="buy" type="button">Comprar agora</button>
+      </div>
+      <button class="btn ghost" id="add" type="button">Adicionar à sacola e continuar</button>
+      <div class="assure">
+        <div>${ico.gift}Vai na caixinha Mimú, pronta para presente</div>
+        <div>${ico.shield}Prata 925 legítima</div>
+        <div>${ico.swap}<a href="#trocas">Troca em 7 dias e garantia de 90 dias</a></div>
+      </div>
+      <ul class="specs">${p.detalhes.map((d,i) => `<li><span>${i === 0 ? 'Material' : 'Detalhe'}</span><span>${esc(d)}</span></li>`).join('')}</ul>
+    </div>
+  </div>
+  ${rel.length ? `<section class="block"><div class="sec-head"><span class="eyebrow">Combine com</span><h2>Você também vai amar</h2></div><div class="grid">${rel.map(card).join('')}</div></section>` : ''}
+  </div>`;
+  app.querySelectorAll('.thumbs button').forEach(b => b.onclick = () => {
+    $('#main-img').src = f[+b.dataset.i];
+    app.querySelectorAll('.thumbs button').forEach(x => x.classList.toggle('on', x === b));
+  });
+  const q = $('#q');
+  $('#q-menos').onclick = () => { qty = Math.max(1, qty - 1); q.textContent = qty; };
+  $('#q-mais').onclick = () => { qty = Math.min(20, qty + 1); q.textContent = qty; };
+  const aros = $('#aros');
+  if (aros) aros.onclick = e => { const b = e.target.closest('button'); if (!b) return; aro = b.dataset.aro; aros.querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b)); $('#aro-hint').classList.remove('err'); };
+  const ok = () => { if (p.aro && !aro) { const h = $('#aro-hint'); h.textContent = 'Escolha o aro antes de continuar.'; h.classList.add('err'); return false; } return true; };
+  $('#add').onclick = () => { if (!ok()) return; add(p.id, qty, aro); toast(`${p.nome} na sacola.`, true); };
+  $('#buy').onclick = () => { if (!ok()) return; add(p.id, qty, aro); location.hash = '#checkout'; };
+}
+
+function summaryBox(withBtn, retirada){
+  const sub = subtotal(), fr = retirada ? 0 : frete(sub), falta = L.freteGratisAcima > 0 ? Math.max(0, L.freteGratisAcima - sub) : 0;
+  return `<div class="summary">
+    <span class="eyebrow">Resumo</span>
+    <div class="row"><span>Subtotal (${count()} ${count() === 1 ? 'item' : 'itens'})</span><span class="price">${brl(sub)}</span></div>
+    <div class="row"><span>Entrega</span><span class="price">${retirada ? 'Retirada' : fr === 0 ? 'Grátis' : brl(fr)}</span></div>
+    ${falta > 0 ? `<div class="hint">Faltam ${brl(falta)} para entrega grátis</div><div class="meter"><i style="width:${Math.min(100, sub / L.freteGratisAcima * 100)}%"></i></div>` : ''}
+    <div class="row total"><span>Total</span><span class="price">${brl(sub + fr)}</span></div>
+    <div class="hint">ou ${brl(pixPrice(sub) + fr)} no Pix</div>
+    ${withBtn ? `<a class="btn" href="#checkout">Finalizar pedido</a><a class="btn ghost" href="#catalogo">Continuar comprando</a>` : ''}
+  </div>`;
+}
+
+function cartPage(){
+  if (!cart.length) { app.innerHTML = `<div class="wrap empty" style="padding-top:80px"><h1 style="font-size:44px;font-weight:400">Sua sacola está vazia</h1><p>Que tal começar pelas mais desejadas?</p><a class="btn" href="#catalogo">Ver a coleção</a></div>`; return; }
+  app.innerHTML = `
+  <div class="wrap">
+  <div class="page-head"><h1>Sua sacola</h1></div>
+  <div class="cart">
+    <div class="lines">${cart.map((l,i) => { const p = byId(l.id); return `
+      <div class="line">
+        <a href="#p-${p.id}"><img src="${img(p)}" alt="${esc(p.nome)}"></a>
+        <div class="nm"><a href="#p-${p.id}">${esc(p.nome)}</a>${l.aro ? `<span class="hint">Aro ${l.aro}</span>` : ''}<span class="hint">${brl(p.preco)} cada</span><button class="rm" data-rm="${i}" type="button">Remover</button></div>
+        <div class="right"><div class="qty"><button type="button" data-dec="${i}" aria-label="Diminuir">−</button><span>${l.qty}</span><button type="button" data-inc="${i}" aria-label="Aumentar">+</button></div><span class="price">${brl(p.preco * l.qty)}</span></div>
+      </div>`; }).join('')}</div>
+    ${summaryBox(true)}
+  </div></div>`;
+  app.querySelector('.lines').onclick = e => {
+    const b = e.target.closest('button'); if (!b) return;
+    if (b.dataset.rm) cart.splice(+b.dataset.rm, 1);
+    if (b.dataset.inc) cart[+b.dataset.inc].qty = Math.min(20, cart[+b.dataset.inc].qty + 1);
+    if (b.dataset.dec) { const l = cart[+b.dataset.dec]; l.qty--; if (l.qty < 1) cart.splice(+b.dataset.dec, 1); }
+    save(); cartPage();
+  };
+}
+
+// dados da cliente ficam lembrados neste aparelho para a próxima compra
+let draft = {};
+try { draft = JSON.parse(localStorage.getItem('cliente') || '{}'); } catch(e) {}
+const CAMPOS = ['nome','tel','entrega','cidade','endereco','pag','consultora','obs'];
+function checkout(){
+  if (!cart.length) { location.hash = '#carrinho'; return; }
+  const v = k => esc(draft[k] || '');
+  const voltou = draft.nome && draft.tel;
+  app.innerHTML = `
+  <div class="wrap">
+  <div class="page-head"><div class="steps"><a href="#carrinho">Sacola</a> · <b style="color:var(--ink)">Seus dados</b> · ${MP() ? 'Pagamento' : 'WhatsApp'}</div><h1>Finalizar pedido</h1><p class="hint" style="margin:0">Sem cadastro e sem senha. Leva menos de 1 minuto.</p></div>
+  <div class="co">
+    <form id="co" novalidate>
+      ${voltou ? `<div class="welcome"><span>Que bom te ver de novo, <b>${esc(draft.nome.split(' ')[0])}</b>! Seus dados já estão preenchidos.</span><button type="button" id="forget">Não sou eu</button></div>` : ''}
+      <fieldset><legend>Para quem é o pedido</legend>
+        <div class="f2">
+          <label class="fl">Seu nome<input class="inp" id="c-nome" name="nome" required autocomplete="name" value="${v('nome')}"></label>
+          <label class="fl">WhatsApp com DDD<input class="inp" id="c-tel" name="tel" required type="tel" inputmode="tel" autocomplete="tel" placeholder="(86) 98765-4321" value="${v('tel')}"></label>
+        </div>
+      </fieldset>
+      <fieldset><legend>Como quer receber</legend>
+        <label class="radio"><input type="radio" name="entrega" id="c-env" value="envio" ${draft.entrega !== 'retirada' ? 'checked' : ''}><span>Entrega por ${brl(L.freteFixo)}<small>Em ${cidades()}</small></span></label>
+        <label class="radio"><input type="radio" name="entrega" id="c-ret" value="retirada" ${draft.entrega === 'retirada' ? 'checked' : ''}><span>Retirar sem custo<small>Combinamos o local pelo WhatsApp</small></span></label>
+        <div id="addr" style="display:grid;gap:12px">
+          <div class="f-rn" style="grid-template-columns:1fr 1.6fr">
+            <label class="fl">Cidade<select class="inp" id="c-cidade" name="cidade">${L.cidadesEntrega.map(c => `<option ${draft.cidade === c ? 'selected' : ''}>${esc(c)}</option>`).join('')}</select></label>
+            <label class="fl">Endereço<input class="inp" id="c-end" name="endereco" autocomplete="street-address" placeholder="Rua, número e bairro" value="${v('endereco')}"></label>
+          </div>
+        </div>
+      </fieldset>
+      <fieldset><legend>Como prefere pagar</legend>
+        <label class="radio"><input type="radio" name="pag" id="c-pix" value="Pix" ${draft.pag !== 'Cartão' ? 'checked' : ''}><span>Pix com ${L.descontoPix}% de desconto<small>${MP() ? 'Pague agora pelo Mercado Pago, aprovação na hora' : 'Enviamos o código Pix no WhatsApp'}</small></span></label>
+        <label class="radio"><input type="radio" name="pag" id="c-card" value="Cartão" ${draft.pag === 'Cartão' ? 'checked' : ''}><span>Cartão em até ${L.parcelasSemJuros}x sem juros<small>${MP() ? 'Pague agora pelo Mercado Pago, com segurança' : 'Enviamos o link de pagamento no WhatsApp'}</small></span></label>
+      </fieldset>
+      <details class="more" ${draft.consultora || draft.obs ? 'open' : ''}><summary>É presente, tem observação ou código de consultora?</summary>
+        <div class="grid2">
+          <label class="fl">Observação<input class="inp" id="c-obs" name="obs" placeholder="Ex.: é para presente, ponto de referência" value="${v('obs')}"></label>
+          <label class="fl">Código da consultora<input class="inp" id="c-cons" name="consultora" placeholder="Se alguém te indicou" value="${v('consultora')}"></label>
+        </div>
+      </details>
+      <p class="hint err" id="co-err" hidden role="alert"></p>
+      <button class="btn" type="submit" id="send">Enviar pedido pelo WhatsApp</button>
+      ${MP() ? `<p class="hint" style="margin:0">Você vai para a página segura do Mercado Pago e depois volta aqui para combinar a entrega. <button type="button" class="linkbtn" id="wa-only">Prefiro combinar o pagamento pelo WhatsApp</button></p>` : `<p class="hint" style="margin:0">O WhatsApp abre com o pedido pronto. É só tocar em enviar.</p>`}
+      <p class="hint" style="margin:0">Ao enviar, você concorda com os <a href="#termos">termos de uso</a> e a <a href="#privacidade">política de privacidade</a>.</p>
+    </form>
+    <aside style="display:grid;gap:14px">
+      <div style="display:grid;gap:10px">${cart.map(l => { const p = byId(l.id); return `<div class="mini"><img src="${img(p)}" alt=""><span>${l.qty}× ${esc(p.nome)}${l.aro ? ' · aro ' + l.aro : ''}</span><b class="price">${brl(p.preco * l.qty)}</b></div>`; }).join('')}</div>
+      <div id="co-sum">${summaryBox(false)}</div>
+    </aside>
+  </div></div>`;
+  const form = $('#co');
+  const sync = () => {
+    const fd = new FormData(form); draft = {}; CAMPOS.forEach(k => { if (fd.has(k)) draft[k] = fd.get(k); });
+    $('#addr').hidden = draft.entrega === 'retirada';
+    $('#co-sum').innerHTML = summaryBox(false, draft.entrega === 'retirada');
+    const t = subtotal() + (draft.entrega === 'retirada' ? 0 : frete(subtotal()));
+    $('#send').textContent = (MP() ? 'Ir para o pagamento · ' : 'Enviar pedido · ') + brl(draft.pag === 'Pix' ? pixPrice(subtotal()) + (t - subtotal()) : t);
+  };
+  sync();
+  form.oninput = sync; form.onchange = sync;
+  const fg = $('#forget'); if (fg) fg.onclick = () => { try { localStorage.removeItem('cliente'); } catch(e) {} draft = {}; checkout(); };
+  form.onsubmit = e => {
+    e.preventDefault(); sync();
+    const miss = [];
+    if (!draft.nome?.trim()) miss.push(['nome', '#c-nome']);
+    if ((draft.tel || '').replace(/\D/g,'').length < 10) miss.push(['WhatsApp com DDD', '#c-tel']);
+    if (draft.entrega === 'envio' && (draft.endereco || '').trim().length < 6) miss.push(['endereço', '#c-end']);
+    const err = $('#co-err');
+    if (miss.length) { err.textContent = 'Falta preencher: ' + miss.map(m => m[0]).join(', ') + '.'; err.hidden = false; $(miss[0][1]).focus(); return; }
+    err.hidden = true;
+    if (MP() && !viaWa) payOnline(); else sendWhats();
+    viaWa = false;
+  };
+  const wo = $('#wa-only'); if (wo) wo.onclick = () => { viaWa = true; form.requestSubmit(); };
+}
+let viaWa = false;
+function saveCliente(){ try { localStorage.setItem('cliente', JSON.stringify({nome: draft.nome, tel: draft.tel, entrega: draft.entrega, cidade: draft.cidade, endereco: draft.endereco, pag: draft.pag})); } catch(e) {} }
+function sendWhats(){
+    try { localStorage.setItem('cliente', JSON.stringify({nome: draft.nome, tel: draft.tel, entrega: draft.entrega, cidade: draft.cidade, endereco: draft.endereco, pag: draft.pag})); } catch(e) {}
+    const url = waUrl();
+    // No site publicado, o WhatsApp abre direto. A tela seguinte fica como confirmação.
+    if (!waNum()) copyTxt(orderText());
+    if (window.top === window.self) { try { window.open(url, '_blank', 'noopener'); } catch(e) {} }
+    location.hash = '#pedido';
+}
+const waUrl = () => waLink(orderText());
+// sem o número, o link curto do WhatsApp Business não aceita texto: copiamos a mensagem para a cliente colar
+const copyTxt = t => { try { navigator.clipboard.writeText(t); } catch(e) {} };
+
+function orderText(extra){
+  const d = draft, sub = subtotal();
+  const fr = d.entrega === 'retirada' ? 0 : frete(sub);
+  const tot = (d.pag === 'Pix' ? pixPrice(sub) : sub) + fr;
+  const lines = cart.map(l => { const p = byId(l.id); return `• ${l.qty}x ${p.nome}${l.aro ? ' (aro ' + l.aro + ')' : ''} — ${brl(p.preco * l.qty)}`; });
+  return [
+    `Olá! Quero fazer um pedido na ${L.nome}:`, '', ...lines, '',
+    `Subtotal: ${brl(sub)}`,
+    `Entrega: ${d.entrega === 'retirada' ? 'Retirada (sem custo)' : (fr === 0 ? 'Grátis' : brl(fr))}`,
+    `Pagamento: ${d.pag === 'Pix' ? `Pix (${L.descontoPix}% off)` : 'Cartão'}`,
+    `Total: ${brl(tot)}`, ...(extra || []), '',
+    `Nome: ${d.nome}`, `WhatsApp: ${d.tel}`,
+    d.entrega === 'retirada' ? 'Vou retirar o pedido' : `Endereço: ${d.endereco} — ${d.cidade}`,
+    d.consultora ? `Consultora: ${d.consultora}` : '',
+    d.obs ? `Obs.: ${d.obs}` : ''
+  ].filter((x,i,a) => x !== '' || a[i-1] !== '').join('\n').trim();
+}
+
+function done(){
+  if (!cart.length || !draft.nome || !draft.tel) { location.hash = '#carrinho'; return; }
+  const txt = orderText();
+  const url = waUrl();
+  app.innerHTML = `
+  <div class="wrap"><div class="done">
+    <span class="eyebrow">Quase lá</span>
+    <h1 style="font-size:clamp(34px,4.6vw,52px);font-weight:400">Agora é só enviar no WhatsApp</h1>
+    <p class="hint">Sua mensagem já está pronta. Assim que recebermos, confirmamos as peças, o horário da entrega e enviamos o ${draft.pag === 'Cartão' ? 'link do cartão' : 'código Pix'}.</p>
+    <a class="btn" href="${url}" target="_blank" rel="noopener" id="wa">Abrir o WhatsApp de novo</a>
+    <pre id="txt">${esc(txt)}</pre>
+    <div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center">
+      <button class="btn ghost small" type="button" id="copy">Copiar mensagem</button>
+      <button class="btn ghost small" type="button" id="new">Já enviei, esvaziar sacola</button>
+    </div>
+    <p class="hint">${waNum() ? `Se o WhatsApp não abrir, copie a mensagem e envie para <b>+${esc(waNum())}</b>.` : `<b>A mensagem do pedido já foi copiada.</b> No WhatsApp da Mimú, toque e segure no campo de mensagem, escolha <b>Colar</b> e envie.`}</p>
+  </div></div>`;
+  $('#copy').onclick = () => {
+    const sel = () => { const r = document.createRange(); r.selectNodeContents($('#txt')); const s = getSelection(); s.removeAllRanges(); s.addRange(r); };
+    try { navigator.clipboard.writeText(txt).then(() => toast('Mensagem copiada'), () => { sel(); toast('Mensagem selecionada, copie com Ctrl+C'); }); } catch(e) { sel(); }
+  };
+  $('#wa').addEventListener('click', () => { if (!waNum()) copyTxt(txt); });
+  $('#new').onclick = () => { cart = []; save(); location.hash = '#inicio'; toast('Sacola esvaziada'); };
+}
+
+// ---------- páginas institucionais ----------
+const C = Object.assign({quemSomos:[], valores:[], depoimentos:[], faq:[]}, window.CONTEUDO || {});
+const ATUALIZADO = '14/12/2026';
+const fill = s => String(s).replace(/\{cidades\}/g, cidades()).replace(/\{frete\}/g, brl(L.freteFixo)).replace(/\{pix\}/g, L.descontoPix).replace(/\{parcelas\}/g, L.parcelasSemJuros);
+const waLink = txt => waNum() ? `https://wa.me/${waNum()}${txt ? '?text=' + encodeURIComponent(txt) : ''}` : (L.whatsappLink || '');
+const waA = (label, txt) => waLink() ? `<a href="${waLink(txt)}" target="_blank" rel="noopener">${label}</a>` : label;
+const igUrl = () => L.instagram ? 'https://instagram.com/' + encodeURIComponent(L.instagram) : '';
+const docNum = () => { const d = (L.documento || '').replace(/\D/g, ''); return d ? `, ${d.length === 11 ? 'CPF' : 'CNPJ'} ${esc(L.documento)}` : ''; };
+const quem = () => `${esc(L.responsavel || L.nome)}${docNum()}`;
+const canais = () => [waLink() ? waA('WhatsApp') : 'WhatsApp', L.email ? `e-mail <a href="mailto:${esc(L.email)}">${esc(L.email)}</a>` : '', L.instagram ? `Instagram <a href="${igUrl()}" target="_blank" rel="noopener">@${esc(L.instagram)}</a>` : ''].filter(Boolean).join(', ');
+const PAGINAS = [
+  ['quem-somos','Quem somos'], ['contato','Contato'], ['faq','Perguntas frequentes'], ['depoimentos','Depoimentos'],
+  ['trocas','Trocas e devoluções'], ['entrega','Frete e entrega'], ['pagamento','Formas de pagamento'],
+  ['privacidade','Privacidade'], ['cookies','Cookies'], ['termos','Termos de uso']
+];
+const docNav = atual => `<nav class="doc-nav" aria-label="Outras páginas">${PAGINAS.filter(p => p[0] !== atual).map(p => `<a class="chip" href="#${p[0]}">${p[1]}</a>`).join('')}</nav>`;
+function doc(id, eyebrow, title, intro, secs){
+  app.innerHTML = `<div class="wrap">
+  <div class="page-head"><span class="eyebrow">${eyebrow}</span><h1>${title}</h1>${intro ? `<p class="lead">${intro}</p>` : ''}</div>
+  <article class="doc">${secs.filter(Boolean).map(([h, b]) => `<section><h2>${h}</h2>${b}</section>`).join('')}
+    <p class="hint">Atualizada em ${ATUALIZADO}. Dúvidas? Fale com a gente pelo ${canais()}.</p>
+  </article>${docNav(id)}</div>`;
+}
+const ul = arr => `<ul>${arr.filter(Boolean).map(x => `<li>${x}</li>`).join('')}</ul>`;
+
+function sobre(){
+  app.innerHTML = `
+  <div class="wrap">
+  <div class="page-head"><span class="eyebrow">A nossa história</span><h1>Quem <em>somos</em></h1></div>
+  <div class="story">
+    <div class="ph"><img src="img/embalagem.jpg" alt="Caixas, sacola e flanela rosa da Mimú Joias"></div>
+    <div class="txt"><span class="eyebrow">Mimú Joias · Prata 925</span><h2>Joias que já chegam <em>como presente</em></h2>
+      ${C.quemSomos.map(t => `<p class="muted" style="margin:0">${esc(fill(t))}</p>`).join('')}
+    </div>
+  </div>
+  ${C.valores.length ? `<section class="block"><div class="sec-head"><span class="eyebrow">O que nos guia</span><h2>Nosso jeito de fazer</h2></div>
+  <div class="care">${C.valores.map(v => `<div><b>${esc(v.titulo)}</b><span>${esc(fill(v.texto))}</span></div>`).join('')}</div></section>` : ''}
+  <div style="text-align:center;margin-top:48px;display:flex;gap:12px;justify-content:center;flex-wrap:wrap"><a class="btn" href="#catalogo">Ver a coleção</a><a class="btn ghost" href="#contato">Fale com a gente</a></div>
+  ${docNav('quem-somos')}</div>`;
+}
+
+function contato(){
+  const card = (t, body, cta) => `<div class="ct"><b>${t}</b><span>${body}</span>${cta || ''}</div>`;
+  app.innerHTML = `
+  <div class="wrap">
+  <div class="page-head"><span class="eyebrow">Atendimento</span><h1>Fale com a <em>Mimú</em></h1><p class="lead">Tire dúvidas, peça ajuda para escolher um presente ou o aro do anel, e combine a entrega. A gente responde pelo WhatsApp.</p></div>
+  <div class="contact">
+    ${card('WhatsApp', waNum() ? `+${esc(waNum())}` : waLink() ? 'Mimú joias · WhatsApp Business' : 'Em breve o número oficial da loja.', waLink() ? `<a class="btn small" href="${waLink('Olá! Vim pelo site da Mimú Joias.')}" target="_blank" rel="noopener">Chamar no WhatsApp</a>` : '')}
+    ${card('Instagram', L.instagram ? `@${esc(L.instagram)}` : 'Em breve.', L.instagram ? `<a class="btn small ghost" href="${igUrl()}" target="_blank" rel="noopener">Seguir no Instagram</a>` : '')}
+    ${L.email ? card('E-mail', `<a href="mailto:${esc(L.email)}">${esc(L.email)}</a>`) : ''}
+    ${card('Entregas', `Em ${cidades()} (PI), de segunda a sábado, das 9h às 18h. Retirada combinada pelo WhatsApp.`)}
+  </div>
+  ${waLink() ? `<form class="msg" id="msg">
+    <h2>Mande uma mensagem</h2>
+    <div class="f2"><label class="fl">Seu nome<input class="inp" name="nome" autocomplete="name" required></label>
+    <label class="fl">Assunto<select class="inp" name="assunto"><option>Dúvida sobre uma joia</option><option>Ajuda com o tamanho do anel</option><option>Meu pedido</option><option>Troca ou garantia</option><option>Quero ser consultora</option><option>Outro assunto</option></select></label></div>
+    <label class="fl">Mensagem<textarea class="inp" name="texto" rows="4" required></textarea></label>
+    <button class="btn" type="submit">Enviar pelo WhatsApp</button>
+    <p class="hint" style="margin:0">O WhatsApp abre com a mensagem pronta. Nada fica guardado no site.</p>
+  </form>` : ''}
+  <p class="hint" style="text-align:center;margin-top:28px">Antes de escrever, veja se a resposta já está nas <a href="#faq">perguntas frequentes</a>.</p>
+  ${docNav('contato')}</div>`;
+  const f = $('#msg');
+  if (f) f.onsubmit = e => {
+    e.preventDefault(); const d = new FormData(f);
+    if (!String(d.get('texto')).trim()) { f.texto.focus(); return; }
+    const t = `Olá! Sou ${d.get('nome') || 'cliente'} e vim pelo site.\nAssunto: ${d.get('assunto')}\n\n${d.get('texto')}`;
+    if (!waNum()) { copyTxt(t); toast('Mensagem copiada. Cole no WhatsApp e envie.'); }
+    window.open(waLink(t), '_blank', 'noopener');
+  };
+}
+
+function faq(){
+  app.innerHTML = `
+  <div class="wrap">
+  <div class="page-head"><span class="eyebrow">Ajuda</span><h1>Perguntas <em>frequentes</em></h1></div>
+  <div class="faq">${C.faq.map((q, i) => `<details${i === 0 ? ' open' : ''}><summary>${esc(fill(q.p))}</summary><p>${esc(fill(q.r))}</p></details>`).join('')}</div>
+  <div class="empty" style="padding-top:36px"><p>Não achou sua resposta?</p><a class="btn" href="#contato">Fale com a gente</a></div>
+  ${docNav('faq')}</div>`;
+}
+
+const depCard = d => `<figure class="dep">${d.foto ? `<img src="img/${esc(d.foto)}" alt="" loading="lazy">` : ''}
+  <blockquote>“${esc(d.texto)}”</blockquote>
+  <figcaption><b>${esc(d.nome)}</b>${d.cidade ? ` · ${esc(d.cidade)}` : ''}${d.peca ? `<small>Comprou: ${esc(d.peca)}</small>` : ''}</figcaption></figure>`;
+function depoimentos(){
+  const list = C.depoimentos;
+  app.innerHTML = `
+  <div class="wrap">
+  <div class="page-head"><span class="eyebrow">Quem usa, ama</span><h1>Depoimentos de <em>clientes</em></h1></div>
+  ${list.length ? `<div class="deps">${list.map(depCard).join('')}</div>` : `<div class="empty"><p>Estamos começando a juntar as histórias das nossas clientes por aqui.</p></div>`}
+  <div class="cta-in"><h2>Já tem a sua Mimú?</h2><p class="muted" style="margin:0">Conta pra gente o que achou. Com a sua autorização, a sua mensagem e a foto com a joia podem aparecer aqui.</p>
+    ${waLink() ? `<a class="btn" href="${waLink('Oi! Quero mandar meu depoimento sobre a minha joia Mimú:')}" target="_blank" rel="noopener">Mandar meu depoimento</a>` : ''}</div>
+  ${docNav('depoimentos')}</div>`;
+}
+
+function trocas(){
+  doc('trocas', 'Compre com tranquilidade', 'Política de <em>trocas e devoluções</em>', 'Queremos que você ame a sua joia. Se algo não sair como esperado, aqui está como resolvemos.', [
+    ['Desistência da compra em 7 dias', `<p>Pelo Código de Defesa do Consumidor (art. 49), quem compra pela internet ou pelo WhatsApp pode desistir da compra em até <b>7 dias corridos</b> a partir do recebimento da joia, sem precisar explicar o motivo.</p>
+      ${ul(['A peça precisa estar sem uso, sem sinais de desgaste e com a embalagem Mimú (caixa, sacola e flanela).', 'Devolvemos <b>100% do valor pago</b>, incluindo a taxa de entrega.', 'A retirada da peça é combinada com você pelo WhatsApp, sem custo.'])}`],
+    ['Troca por outro modelo ou tamanho', `<p>Não gostou do modelo ou o aro não serviu? Dentro dos mesmos <b>7 dias corridos</b> você pode trocar por outra peça ou outro aro. Se a nova peça custar mais, você paga só a diferença. Se custar menos, devolvemos a diferença.</p>`],
+    ['Troca por defeito (garantia de 90 dias)', `<p>Toda joia Mimú tem <b>90 dias de garantia</b> contra defeito de fabricação, contados a partir do recebimento, como prevê o art. 26 do Código de Defesa do Consumidor.</p>
+      ${ul(['Mande pelo WhatsApp fotos ou um vídeo mostrando o problema e o número ou a data do pedido.', 'Analisamos a peça e, confirmado o defeito, consertamos ou trocamos por outra igual.', 'Se não for possível resolver em até 30 dias, você escolhe: outra peça igual, o dinheiro de volta ou um abatimento no preço.'])}`],
+    ['O que não é defeito', `${ul(['Escurecimento natural da prata 925. Ele sai com a flanela Mimú ou com uma limpeza adequada.', 'Peças amassadas, tortas ou quebradas por queda, pancada ou puxão.', 'Pedras soltas ou perdidas por impacto.', 'Danos por contato com cloro, água do mar, perfumes, cremes ou produtos de limpeza.', 'Conserto ou ajuste feito por outra pessoa ou outra loja.'])}`],
+    ['Como pedir troca ou devolução', `<p>Chame a gente pelo ${canais()} com o seu nome, o pedido e o motivo. Combinamos a retirada ou a entrega da peça em ${cidades()}.</p>`],
+    ['Reembolso', `<p>O valor volta pela mesma forma de pagamento, assim que recebermos e conferirmos a peça. No Pix, devolvemos para a conta que pagou. No cartão, pedimos o estorno ao Mercado Pago, e ele aparece na fatura conforme o prazo da operadora do cartão.</p>`]
+  ]);
+}
+
+function entrega(){
+  const gratis = L.freteGratisAcima > 0 ? ` Em compras a partir de ${brl(L.freteGratisAcima)} a entrega é grátis.` : '';
+  doc('entrega', 'Do nosso cuidado até você', 'Frete e <em>entrega</em>', '', [
+    ['Onde entregamos', `<p>Por enquanto, entregamos somente em <b>${L.cidadesEntrega.map(esc).join(' e ')}</b>. Ainda não enviamos para outras cidades nem pelos Correios.</p>`],
+    ['Quem entrega', `<p>As entregas são feitas por um <b>entregador parceiro</b> da Mimú, direto no endereço que você informar no pedido. Não usamos transportadora.</p>`],
+    ['Quanto custa', `<p>A taxa de entrega é fixa: <b>${brl(L.freteFixo)} por pedido</b>, não importa quantas joias você leve.${gratis} O desconto do Pix vale para as joias, e a taxa de entrega é cobrada cheia.</p>`],
+    ['Dias, horários e prazo', `<p>Entregamos de <b>segunda a sábado, das 9h às 18h</b>. Assim que o pedido é confirmado, combinamos com você pelo WhatsApp o melhor dia e horário.</p>`],
+    ['Retirada sem custo', `<p>Prefere buscar? Escolha "Retirar sem custo" ao finalizar o pedido e combinamos o local e o horário pelo WhatsApp.</p>`],
+    ['Na hora de receber', ul(['Tenha alguém no endereço no horário combinado para receber a joia.', 'Confira se a embalagem está fechada e sem danos. Se notar algo errado, avise a gente na hora.', 'Se não houver ninguém para receber, entramos em contato para combinar uma nova entrega.'])]
+  ]);
+}
+
+function pagamento(){
+  const online = MP();
+  doc('pagamento', 'Pague do seu jeito', 'Formas de <em>pagamento</em>', '', [
+    ['Pix', `<p><b>${L.descontoPix}% de desconto</b> no valor das joias (a taxa de entrega não tem desconto). ${online ? 'Você paga direto no site, pelo Mercado Pago, com QR Code ou Pix copia e cola. A confirmação é na hora.' : 'Depois que você envia o pedido, mandamos o código Pix pelo WhatsApp.'}</p>`],
+    ['Cartão de crédito', `<p>Em até <b>${L.parcelasSemJuros}x sem juros</b>. Aceitamos Visa, Mastercard e Elo, entre outras bandeiras. ${online ? 'O pagamento é feito direto no site, pelo Mercado Pago.' : 'Enviamos um link de pagamento seguro do Mercado Pago pelo WhatsApp.'}</p>`],
+    ['Boleto', `<p>No momento não aceitamos boleto.</p>`],
+    ['Segurança', `<p>Os pagamentos são processados pelo <b>Mercado Pago</b>. A Mimú não vê e não guarda os dados do seu cartão. O site é protegido por conexão segura (HTTPS, o cadeado no navegador).</p>`],
+    ['Quando o pedido é confirmado', `<p>O pedido é confirmado quando o pagamento é aprovado. Aí combinamos a entrega ou a retirada pelo WhatsApp.</p>`]
+  ]);
+}
+
+function privacidade(){
+  doc('privacidade', 'Seus dados, com cuidado', 'Política de <em>privacidade</em>', 'Esta política explica quais dados pessoais a Mimú Joias coleta, para que usa, com quem compartilha e como você pode exercer os seus direitos, de acordo com a Lei Geral de Proteção de Dados (Lei 13.709/2018, LGPD).', [
+    ['Quem cuida dos seus dados', `<p>O controlador dos dados é <b>${quem()}</b>, responsável pela loja Mimú Joias e pelo site mimujoias.com.br. Contato: ${canais()}.</p>`],
+    ['Quais dados coletamos', `${ul(['<b>No pedido:</b> nome, WhatsApp, cidade e endereço de entrega, forma de pagamento, observação e código da consultora (quando informados).', '<b>No pagamento:</b> o Mercado Pago coleta os dados necessários para processar o pagamento, como CPF, e-mail e dados do cartão. Nós recebemos só a confirmação do pagamento, com nome, valor e situação. <b>Não temos acesso ao número do seu cartão.</b>', '<b>Na conversa:</b> as mensagens que você troca com a gente pelo WhatsApp ou Instagram.', '<b>Na navegação:</b> dados técnicos (como endereço IP e tipo de navegador) registrados pela hospedagem do site. Métricas e anúncios só são usados se você aceitar os cookies opcionais.'])}`],
+    ['Para que usamos', `${ul(['Preparar, cobrar e entregar o seu pedido, e falar com você sobre ele (execução do contrato).', 'Atender trocas, devoluções e garantia.', 'Repassar a comissão à consultora que te indicou, quando você informa o código.', 'Cumprir obrigações legais e fiscais.', 'Com o seu consentimento: medir visitas e mostrar anúncios da Mimú. Você pode mudar isso a qualquer momento em <a href="#cookies">Cookies</a>.'])}`],
+    ['Onde seus dados ficam', `<p>O site não tem cadastro nem banco de dados de clientes. Para você não precisar digitar tudo de novo, a sua sacola e os dados do pedido ficam salvos <b>só no seu aparelho</b>, no navegador. Quando você envia o pedido, ele vai pela conversa do WhatsApp com a loja. Os dados do pagamento ficam no Mercado Pago.</p>
+      <p><button class="btn small ghost" type="button" id="wipe">Apagar meus dados deste aparelho</button></p>`],
+    ['Com quem compartilhamos', `${ul(['<b>Entregador parceiro:</b> nome, telefone e endereço, só para fazer a entrega.', '<b>Mercado Pago:</b> para processar o pagamento.', '<b>WhatsApp (Meta):</b> por onde o pedido e o atendimento acontecem.', '<b>Netlify:</b> empresa que hospeda o site. <b>Google Fonts:</b> fornece as fontes do site.', '<b>Google Analytics e Meta</b>, só se você aceitar os cookies de métricas ou de anúncios.', 'Autoridades públicas, quando a lei exigir.'])}<p><b>Não vendemos e não alugamos os seus dados.</b></p>`],
+    ['Por quanto tempo guardamos', `<p>Guardamos os dados do pedido pelo tempo necessário para a entrega, a troca e a garantia, e depois pelo prazo exigido pela legislação fiscal e do consumidor. Depois disso, apagamos.</p>`],
+    ['Seus direitos', `<p>Pela LGPD (art. 18), você pode pedir a qualquer momento: confirmação de que tratamos seus dados, acesso, correção, anonimização ou eliminação, portabilidade, informação sobre com quem compartilhamos e a revogação do consentimento. É só falar com a gente pelo ${canais()}. Você também pode reclamar à Autoridade Nacional de Proteção de Dados (ANPD).</p>`],
+    ['Segurança', `<p>O site usa conexão criptografada (HTTPS) e os pagamentos acontecem no ambiente seguro do Mercado Pago. Limitamos o acesso aos dados às pessoas que precisam deles para atender o seu pedido.</p>`],
+    ['Menores de idade', `<p>As compras devem ser feitas por maiores de 18 anos ou com a autorização de um responsável.</p>`],
+    ['Mudanças nesta política', `<p>Podemos atualizar esta política. A data da última atualização fica sempre no fim da página.</p>`]
+  ]);
+  $('#wipe').onclick = () => { try { ['sacola','cliente','pedido-mp','mimu-cookies'].forEach(k => localStorage.removeItem(k)); } catch(e) {} cart = []; draft = {}; updateCount(); toast('Pronto, seus dados foram apagados deste aparelho.'); };
+}
+
+// ---------- cookies e consentimento ----------
+const CK = 'mimu-cookies';
+let consent = null;
+try { consent = JSON.parse(localStorage.getItem(CK) || 'null'); } catch(e) {}
+function setConsent(c){
+  consent = {metricas: !!c.metricas, anuncios: !!c.anuncios, data: new Date().toISOString().slice(0,10)};
+  try { localStorage.setItem(CK, JSON.stringify(consent)); } catch(e) {}
+  const b = $('#cookie-bar'); if (b) b.remove();
+  trackers();
+}
+function trackers(){
+  if (!consent) return;
+  if (consent.metricas && L.googleAnalyticsId && !window.gtag) {
+    const s = document.createElement('script'); s.async = true; s.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(L.googleAnalyticsId); document.head.appendChild(s);
+    window.dataLayer = window.dataLayer || []; window.gtag = function(){ dataLayer.push(arguments); };
+    gtag('js', new Date()); gtag('config', L.googleAnalyticsId, {anonymize_ip: true});
+  }
+  if (consent.anuncios && L.metaPixelId && !window.fbq) {
+    !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+    fbq('init', L.metaPixelId); fbq('track', 'PageView');
+  }
+}
+function cookieBar(){
+  if (consent || $('#cookie-bar')) return;
+  document.body.insertAdjacentHTML('beforeend', `<div class="cookie-bar" id="cookie-bar" role="dialog" aria-label="Cookies">
+    <p>Usamos o armazenamento do navegador para guardar a sua sacola. Com a sua permissão, também usamos cookies para medir visitas e mostrar anúncios da Mimú. <a href="#cookies">Saiba mais e escolha</a></p>
+    <div><button class="btn small ghost" type="button" data-ck="0">Só os essenciais</button><button class="btn small" type="button" data-ck="1">Aceitar todos</button></div></div>`);
+  $('#cookie-bar').onclick = e => { const b = e.target.closest('[data-ck]'); if (!b) return; const all = b.dataset.ck === '1'; setConsent({metricas: all, anuncios: all}); toast('Preferência de cookies salva'); };
+}
+function cookies(){
+  const ga = !!L.googleAnalyticsId, px = !!L.metaPixelId;
+  doc('cookies', 'Transparência', 'Política de <em>cookies</em>', 'Cookies e o armazenamento local do navegador são pequenos arquivos que o site guarda no seu aparelho. Aqui você vê quais usamos e escolhe quais aceita.', [
+    ['Essenciais (sempre ativos)', `<p>Sem eles a loja não funciona. Ficam só no seu aparelho e não são usados para anúncios.</p>
+      <table class="tb"><tr><th>Nome</th><th>Para que serve</th><th>Duração</th></tr>
+      <tr><td>sacola</td><td>Guarda as joias que você colocou na sacola</td><td>Até você esvaziar a sacola</td></tr>
+      <tr><td>cliente</td><td>Lembra seus dados de entrega para a próxima compra</td><td>Até você apagar ("Não sou eu")</td></tr>
+      <tr><td>mimu-cookies</td><td>Guarda a sua escolha sobre cookies</td><td>Até você mudar</td></tr>
+      ${L.mercadoPago ? '<tr><td>pedido-mp</td><td>Guarda o pedido enquanto você paga no Mercado Pago</td><td>Até o fim do pagamento</td></tr>' : ''}</table>`],
+    ['Métricas (opcional)', `<p>${ga ? 'Usamos o <b>Google Analytics</b> (cookies _ga e _ga_*) para saber quantas pessoas visitam o site e quais páginas acessam, sem identificar você. Duração de até 2 anos.' : 'Hoje o site <b>não usa</b> cookies de métricas. Se passarmos a usar, eles só serão ativados com a sua permissão.'}</p>`],
+    ['Anúncios (opcional)', `<p>${px ? 'Usamos o <b>Pixel da Meta</b> (cookie _fbp) para mostrar anúncios da Mimú no Instagram e no Facebook e medir os resultados. Duração de até 3 meses.' : 'Hoje o site <b>não usa</b> cookies de anúncios. Se passarmos a usar, eles só serão ativados com a sua permissão.'}</p>`],
+    ['Cookies de outras empresas', `<p>Quando você paga, a página do <b>Mercado Pago</b> usa cookies próprios para segurança e prevenção a fraudes, conforme a política de privacidade dele. As fontes do site vêm do Google Fonts.</p>`],
+    ['Suas escolhas', `<form class="ck" id="ck">
+      <label><input type="checkbox" checked disabled> Essenciais</label>
+      <label><input type="checkbox" name="metricas" ${consent?.metricas ? 'checked' : ''}> Métricas</label>
+      <label><input type="checkbox" name="anuncios" ${consent?.anuncios ? 'checked' : ''}> Anúncios</label>
+      <button class="btn small" type="submit">Salvar minhas escolhas</button></form>
+      <p class="hint">Você também pode apagar os cookies nas configurações do seu navegador. Se recusar um cookie que já tinha aceitado, recarregue a página para ele parar de funcionar.</p>`]
+  ]);
+  $('#ck').onsubmit = e => { e.preventDefault(); const f = e.target; setConsent({metricas: f.metricas.checked, anuncios: f.anuncios.checked}); toast('Preferência de cookies salva'); };
+}
+
+function termos(){
+  doc('termos', 'Regras do site', 'Termos de <em>uso</em>', 'Ao navegar e comprar em mimujoias.com.br, você concorda com estes termos. Leia com atenção.', [
+    ['Sobre a loja', `<p>O site mimujoias.com.br é da Mimú Joias (${quem()}), loja de joias em prata 925 que atende ${cidades()} (PI).</p>`],
+    ['Produtos e fotos', ul(['As fotos são das próprias peças ou de peças iguais. Cores e brilho podem variar um pouco conforme a tela e a luz.', 'Medidas e pesos são aproximados.', 'O estoque é limitado. Se uma peça acabar depois do seu pedido, avisamos e você escolhe outra peça ou recebe o valor de volta.'])],
+    ['Preços e promoções', ul(['Os preços estão em reais (R$) e podem mudar sem aviso. Vale o preço mostrado no momento em que você faz o pedido.', 'Promoções valem pelo prazo e nas condições informadas no site.', 'Se houver um erro evidente de preço, podemos cancelar o pedido e devolvemos todo o valor pago.'])],
+    ['Pedido e pagamento', `<p>O pedido é confirmado depois da aprovação do pagamento. As formas de pagamento estão em <a href="#pagamento">Formas de pagamento</a>.</p>`],
+    ['Entrega, trocas e garantia', `<p>Seguem as nossas políticas de <a href="#entrega">Frete e entrega</a> e de <a href="#trocas">Trocas e devoluções</a>, sem prejuízo dos seus direitos pelo Código de Defesa do Consumidor.</p>`],
+    ['Uso do site', ul(['Use o site só para conhecer e comprar as nossas joias, de forma lícita.', 'Informe dados verdadeiros no pedido. Pedidos com dados falsos podem ser cancelados.', 'Não tente invadir, copiar em massa ou atrapalhar o funcionamento do site.'])],
+    ['Direitos autorais e marca', `<p>A marca e o logo Mimú, as fotos, os textos e o layout do site pertencem à Mimú Joias ou são usados com autorização. Não podem ser copiados ou usados sem permissão.</p>`],
+    ['Responsabilidades', ul(['Fazemos o possível para manter o site no ar e com informações corretas, mas ele pode ficar fora do ar por manutenção ou falhas de terceiros.', 'Os links para WhatsApp, Instagram e Mercado Pago levam a serviços de outras empresas, com regras próprias.'])],
+    ['Privacidade', `<p>O uso dos seus dados segue a nossa <a href="#privacidade">Política de privacidade</a> e a <a href="#cookies">Política de cookies</a>.</p>`],
+    ['Lei e foro', `<p>Estes termos seguem as leis do Brasil. Qualquer questão pode ser resolvida no foro da cidade onde você mora, como garante o Código de Defesa do Consumidor.</p>`]
+  ]);
+}
+
+function notFound(){
+  app.innerHTML = `<div class="wrap nf">
+    <span class="eyebrow">Erro 404</span>
+    <h1>Essa página <em>se perdeu</em></h1>
+    <p class="muted">O link pode estar quebrado ou a página mudou de lugar. Mas as joias continuam aqui.</p>
+    <div class="hero-actions" style="justify-content:center"><a class="btn" href="#inicio">Ir para o início</a><a class="btn ghost" href="#catalogo">Ver a coleção</a></div>
+    <p class="hint">Precisa de ajuda? <a href="#contato">Fale com a gente</a>.</p></div>`;
+}
+
+// ---------- Mercado Pago (Checkout Pro) ----------
+// O navegador manda só ids e quantidades. Os preços são recalculados na função
+// netlify/functions/mp-checkout.mjs a partir do produtos.js publicado.
+async function payOnline(){
+  const btn = $('#send'), err = $('#co-err');
+  saveCliente(); btn.disabled = true; const old = btn.textContent; btn.textContent = 'Abrindo o pagamento…';
+  try {
+    const r = await fetch('/.netlify/functions/mp-checkout', {method: 'POST', headers: {'content-type': 'application/json'},
+      body: JSON.stringify({itens: cart.map(l => ({id: l.id, qty: l.qty, aro: l.aro})), pag: draft.pag, entrega: draft.entrega, cidade: draft.cidade, nome: draft.nome, tel: draft.tel, consultora: draft.consultora})});
+    const j = await r.json().catch(() => ({}));
+    if (!r.ok || !j.url) throw new Error(j.erro || 'erro');
+    try { localStorage.setItem('pedido-mp', JSON.stringify({ref: j.ref, cart, draft})); } catch(e) {}
+    location.href = j.url;
+  } catch(e) {
+    btn.disabled = false; btn.textContent = old;
+    err.innerHTML = 'Não conseguimos abrir o pagamento agora. <button type="button" class="linkbtn" id="wa-fb">Enviar o pedido pelo WhatsApp</button> e combinamos o pagamento por lá.';
+    err.hidden = false; $('#wa-fb').onclick = sendWhats;
+  }
+}
+// volta do Mercado Pago: /?mp=ok&status=approved&payment_id=...&external_reference=...
+(function(){
+  const q = new URLSearchParams(location.search);
+  if (!q.has('mp')) return;
+  const ret = {mp: q.get('mp'), status: q.get('collection_status') || q.get('status') || '', id: q.get('payment_id') || q.get('collection_id') || '', ref: q.get('external_reference') || ''};
+  try { sessionStorage.setItem('mp-ret', JSON.stringify(ret)); } catch(e) {}
+  history.replaceState(null, '', location.pathname + '#pago');
+})();
+function pago(){
+  let ret = null, ped = null;
+  try { ret = JSON.parse(sessionStorage.getItem('mp-ret') || 'null'); ped = JSON.parse(localStorage.getItem('pedido-mp') || 'null'); } catch(e) {}
+  if (!ret) { location.hash = '#inicio'; return; }
+  if (ped && ped.draft) { draft = ped.draft; if (!cart.length && ped.cart) cart = ped.cart.filter(l => byId(l.id)); }
+  const ok = ret.status === 'approved', pend = ['pending', 'in_process'].includes(ret.status) || ret.mp === 'pendente';
+  if (!ok && !pend) {
+    app.innerHTML = `<div class="wrap"><div class="done"><span class="eyebrow">Pagamento não concluído</span>
+      <h1 style="font-size:clamp(34px,4.6vw,52px);font-weight:400">O pagamento não foi finalizado</h1>
+      <p class="hint">Nenhum valor foi cobrado. A sua sacola continua salva. Você pode tentar de novo, escolher outra forma de pagamento ou enviar o pedido pelo WhatsApp.</p>
+      <a class="btn" href="#checkout">Tentar de novo</a></div></div>`;
+    return;
+  }
+  const extra = [`Status: pagamento ${ok ? 'APROVADO' : 'em análise'} no Mercado Pago${ret.id ? ' (nº ' + ret.id + ')' : ''}`, ret.ref ? `Pedido: ${ret.ref}` : ''];
+  const txt = cart.length ? orderText(extra) : extra.join('\n');
+  const url = waLink(txt);
+  if (ok) { cart = []; save(); try { localStorage.removeItem('pedido-mp'); } catch(e) {} }
+  app.innerHTML = `<div class="wrap"><div class="done">
+    <span class="eyebrow">${ok ? 'Pagamento aprovado' : 'Pagamento em análise'}</span>
+    <h1 style="font-size:clamp(34px,4.6vw,52px);font-weight:400">${ok ? 'Obrigada! Seu pedido está <em>confirmado</em>' : 'Recebemos o seu pedido'}</h1>
+    <p class="hint">${ok ? 'Agora envie o pedido no WhatsApp para combinarmos o dia e o horário da entrega.' : 'O Mercado Pago ainda está confirmando o pagamento. Envie o pedido no WhatsApp e avisamos assim que for aprovado.'}</p>
+    <a class="btn" href="${url}" target="_blank" rel="noopener" id="wa-pago">Enviar pedido no WhatsApp</a>
+    ${waNum() ? '' : '<p class="hint">Ao tocar no botão, a mensagem é copiada. No WhatsApp, toque e segure no campo de mensagem, escolha <b>Colar</b> e envie.</p>'}
+    <pre>${esc(txt)}</pre></div></div>`;
+  $('#wa-pago').addEventListener('click', () => { if (!waNum()) copyTxt(txt); });
+}
+
+// ---------- rotas ----------
+function markNav(){
+  const h = location.hash.slice(1) || 'inicio';
+  const cur = h === 'catalogo' ? (F.cat || 'catalogo') : h;
+  document.querySelectorAll('#nav a').forEach(a => a.classList.toggle('on', a.getAttribute('href') === '#' + cur));
+}
+function route(){
+  const h = (location.hash || '#inicio').slice(1);
+  if (h === 'inicio' || h === '') home();
+  else if (h === 'catalogo') catalog('');
+  else if (CATS.some(c => c.id === h)) catalog(h);
+  else if (h.startsWith('p-')) product(h.slice(2));
+  else if (h === 'carrinho') cartPage();
+  else if (h === 'checkout') checkout();
+  else if (h === 'pedido') done();
+  else if (h === 'pago') pago();
+  else if (h === 'trocas') trocas();
+  else if (h === 'entrega') entrega();
+  else if (h === 'pagamento') pagamento();
+  else if (h === 'quem-somos') sobre();
+  else if (h === 'contato') contato();
+  else if (h === 'faq') faq();
+  else if (h === 'depoimentos') depoimentos();
+  else if (h === 'privacidade') privacidade();
+  else if (h === 'cookies') cookies();
+  else if (h === 'termos') termos();
+  else notFound();
+  markNav();
+  window.scrollTo(0, 0);
+}
+
+document.title = L.nome;
+$('#notice').textContent = promoOn
+  ? `${L.promoNome}: ${L.promoDesconto}% off em tudo até ${dataBR(L.promoFim)} · +${L.descontoPix}% no Pix · Entrega ${brl(L.freteFixo)}`
+  : `Entrega em ${cidades()} por ${brl(L.freteFixo)} · ${L.parcelasSemJuros}x sem juros · ${L.descontoPix}% off no Pix`;
+$('#nav').innerHTML = `<a href="#catalogo">Coleção</a>` + CATS.map(c => `<a href="#${c.id}">${c.nome}</a>`).join('') ;
+$('#foot-cats').innerHTML = CATS.map(c => `<li><a href="#${c.id}">${c.nome}</a></li>`).join('');
+$('#foot-cities').textContent = 'Entregas em ' + cidades() + ' (PI)';
+$('#foot-parc').textContent = `Até ${L.parcelasSemJuros}x sem juros no cartão`;
+if ((L.documento || '').replace(/\D/g, '').length === 14) $('#foot-doc').textContent = ' · CNPJ ' + L.documento;
+if (waLink()) $('#foot-wa').innerHTML = `<a href="${waLink()}" target="_blank" rel="noopener">WhatsApp</a>`;
+if (L.instagram) {
+  const ig = 'https://instagram.com/' + encodeURIComponent(L.instagram);
+  const t = $('#ig-top'); t.href = ig; t.hidden = false;
+  const f = $('#foot-ig'); f.innerHTML = `<a href="${ig}" target="_blank" rel="noopener">@${esc(L.instagram)}</a>`; f.hidden = false;
+}
+updateCount();
+addEventListener('hashchange', route);
+route();
+trackers();
+cookieBar();
+})();
+</script>
+
+</body>
+</html>

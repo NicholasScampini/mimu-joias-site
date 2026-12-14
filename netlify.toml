@@ -1,0 +1,13 @@
+# Configuração da Netlify: site estático + função do Mercado Pago
+[build]
+  publish = "."
+
+[functions]
+  directory = "netlify/functions"
+
+# não servir o código da função como arquivo do site
+[[redirects]]
+  from = "/netlify/*"
+  to = "/404.html"
+  status = 404
+  force = true
