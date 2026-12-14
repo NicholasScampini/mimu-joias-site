@@ -391,6 +391,7 @@ const brl = v => v.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
 const fotos = p => (p.fotos && p.fotos.length ? p.fotos : [p.id + '.jpg']).map(f => 'img/' + f);
 const img = p => fotos(p)[0];
 const byId = id => P.find(p => p.id === id);
+const VIS = P.filter(p => !p.oculto); // produtos com oculto: true só abrem pelo link direto (#p-id)
 const catName = id => (CATS.find(c => c.id === id) || {}).nome || '';
 const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const PIX = (L.descontoPix || 0) / 100;
@@ -464,7 +465,7 @@ const sortByPhoto = list => [...list].sort((a,b) => (b.fotos ? 1 : 0) - (a.fotos
 
 // ---------- páginas ----------
 function home(){
-  const pool = CATS.map(c => P.filter(p => p.destaque && p.cat === c.id));
+  const pool = CATS.map(c => VIS.filter(p => p.destaque && p.cat === c.id));
   const dest = []; for (let i = 0; dest.length < 8 && i < 8; i++) pool.forEach(l => { if (l[i] && dest.length < 8) dest.push(l[i]); });
   const tileImg = {colares:'conjunto-flor-pink', brincos:'brinco-borboleta-cristal', argolas:'argola-cravejada', aneis:'aneis'};
   app.innerHTML = `
@@ -532,9 +533,9 @@ function home(){
 const F = { cat: '', max: 0, sort: 'rel' };
 function catalog(cat){
   if (cat !== undefined) F.cat = cat;
-  const maxPrice = Math.ceil(Math.max(...P.map(p => p.preco)) / 10) * 10;
+  const maxPrice = Math.ceil(Math.max(...VIS.map(p => p.preco)) / 10) * 10;
   if (!F.max) F.max = maxPrice;
-  let list = P.filter(p => (!F.cat || p.cat === F.cat) && p.preco <= F.max);
+  let list = VIS.filter(p => (!F.cat || p.cat === F.cat) && p.preco <= F.max);
   if (F.sort === 'rel') list = sortByPhoto(list);
   if (F.sort === 'menor') list = [...list].sort((a,b) => a.preco - b.preco);
   if (F.sort === 'maior') list = [...list].sort((a,b) => b.preco - a.preco);
@@ -573,7 +574,7 @@ function product(id){
   if (!p) { app.innerHTML = `<div class="wrap empty"><h2>Joia não encontrada</h2><a class="btn" href="#catalogo">Voltar à coleção</a></div>`; return; }
   let qty = 1, aro = '';
   const f = fotos(p);
-  const rel = sortByPhoto(P.filter(x => x.cat === p.cat && x.id !== p.id)).slice(0, 4);
+  const rel = sortByPhoto(VIS.filter(x => x.cat === p.cat && x.id !== p.id)).slice(0, 4);
   app.innerHTML = `
   <div class="wrap">
   <div class="crumbs" style="padding-top:26px"><a href="#inicio">Início</a> · <a href="#${p.cat}">${catName(p.cat)}</a> · ${esc(p.nome)}</div>

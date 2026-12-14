@@ -44,6 +44,12 @@ window.CATEGORIAS = [
 ];
 
 window.PRODUTOS = [
+  // ---------- TESTE (escondido da loja; abre só pelo link mimujoias.com.br/#p-teste-pagamento) ----------
+  // Apague este bloco quando terminar os testes.
+  { id: "teste-pagamento", cat: "colares", nome: "Teste de pagamento", preco: 1, oculto: true,
+    desc: "Produto só para testar o pagamento. Não compre.",
+    detalhes: ["Item de teste"], fotos: ["logo-mimu.png"] },
+
   // ---------- COLARES ----------
   { id: "colar-olho-grego", codigo: "CO12", cat: "colares", nome: "Colar Olho Grego", preco: 140, promo: 0,
     desc: "Olho grego em esmalte azul dentro de um halo cravejado. Amuleto de proteção com brilho delicado para usar todo dia.",
