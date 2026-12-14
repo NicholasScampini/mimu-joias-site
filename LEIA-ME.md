@@ -1,5 +1,8 @@
 # Loja Mimú Joias
 
+**Publicação:** a Netlify publica sozinha cada mudança enviada para a branch `main` deste repositório (mimujoias.com.br). Não precisa mais arrastar ZIP.
+No plano grátis da Netlify, os commits precisam ter como autor a conta NicholasScampini, senão o deploy é bloqueado.
+
 Site de vendas de joias em prata 925: início, catálogo com filtros, página de produto, sacola e checkout que envia o pedido pelo WhatsApp.
 
 ## Como abrir no seu computador
